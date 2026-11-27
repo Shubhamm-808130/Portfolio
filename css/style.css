@@ -239,6 +239,7 @@ PROFILE IMAGE (Circular)
   width: 320px;
   height: 320px;
   object-fit: cover;
+  object-position: top center;
   border-radius: 50%;
   border: 4px solid var(--border);
   margin: auto;
@@ -334,7 +335,8 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   position: relative;
   overflow: hidden;
-  padding: 80px 0;
+  padding: 95px 0; /* Balanced height for skills section */
+  min-height: 410px;
 }
 
 /* /* Ambient light glow emitting from the center giant logo */
@@ -381,6 +383,18 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
 
 
 
+.watermark-word {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.skills-bg-watermark.multi-word {
+  gap: 2.5vw;
+}
+
 .watermark-letter {
   font-weight: 900;
   text-transform: uppercase;
@@ -393,8 +407,21 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
 
 /* Mobile responsive adjustments */
 @media (max-width: 768px) {
+  .skills-bg-watermark.multi-word {
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+  .skills-bg-watermark.multi-word .watermark-word {
+    flex: 0 0 auto;
+    width: 100%;
+    justify-content: space-between;
+  }
   .watermark-letter {
-    font-size: 11vw !important; /* Dynamic sizing cap for mobile screens */
+    font-size: 9vw !important; /* Dynamic sizing cap for mobile screens */
+  }
+  .skills-bg-watermark.multi-word .watermark-letter {
+    font-size: 8.5vw !important; /* Keeps ARTIFICIAL & INTELLIGENCE neatly inside screen */
   }
   .watermark-icon {
     font-size: 130px !important;
@@ -454,9 +481,10 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
   color: rgba(255, 255, 255, 0.95);
   cursor: pointer;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-  transition: all 0.3s ease;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   user-select: none;
   animation: none !important; /* badges remain completely still! */
+  white-space: nowrap;
 }
 
 /* Static hover effect */
@@ -470,6 +498,13 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
 /* Pause background floating logos when a skill is active/hovered */
 .skills-active-state .floating-logo {
   animation-play-state: paused;
+}
+
+/* Hide all other skill badges while one is hovered/active so background name is clearly visible */
+.skills-active-state .skill:not(.active-icon) {
+  opacity: 0 !important;
+  pointer-events: none;
+  transform: scale(0.85);
 }
 
 /* Badge Text-to-Icon Swap Styles */
@@ -723,59 +758,159 @@ RESPONSIVE MEDIA QUERIES
 }
 
 /*======================
-PREMIUM GLASS 3D CARD FLIP (Compatible with backdrop-filter)
+PROJECT TREE TIMELINE LAYOUT
 ======================*/
-.flip-card {
-  position: relative;
-  perspective: 1000px; /* 3D effect depth */
-  height: 310px;       /* Set uniform card height */
-  transition: transform 0.3s ease; /* Card hover lift */
+.projects-tree-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 960px;
+  margin: 0 auto;
 }
 
-/* Hover lift effect */
-.flip-card:hover {
-  transform: translateY(-8px);
+.project-tree-item {
+  padding: 32px 36px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.flip-card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
+.project-tree-item:hover {
+  transform: translateY(-4px);
 }
 
-.flip-card-front, .flip-card-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
+.project-tree-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.project-tree-actions {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.project-tree-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff !important;
   margin: 0 !important;
-  left: 0;
-  top: 0;
-  -webkit-backface-visibility: hidden; /* Hide back face during 3D rotation */
-  backface-visibility: hidden;
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Default state: Front is active (0deg), Back is rotated 180deg */
-.flip-card-front {
-  transform: rotateY(0deg);
-  z-index: 2;
+.project-num {
+  color: var(--primary);
+  margin-right: 6px;
 }
 
-.flip-card-back {
-  transform: rotateY(180deg);
-  z-index: 1;
-  text-align: left;
+.btn-project-action {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(2, 132, 199, 0.15);
+  border: 1px solid var(--primary);
+  color: #38bdf8;
+  padding: 8px 22px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
 }
 
-/* Flipped state: Front rotates -180deg, Back rotates to 0deg */
-.flip-card.flipped .flip-card-front {
-  transform: rotateY(-180deg);
-  z-index: 1;
+.btn-project-action:hover {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(2, 132, 199, 0.45);
+  transform: translateY(-2px);
 }
 
-.flip-card.flipped .flip-card-back {
-  transform: rotateY(0deg);
-  z-index: 2;
+.project-tree-branches {
+  position: relative;
+  margin-left: 14px;
+  padding-left: 30px;
+  border-left: 2px solid rgba(2, 132, 199, 0.45);
+}
+
+.project-branch-node {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.project-branch-node:last-child {
+  margin-bottom: 0;
+}
+
+.project-branch-node::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary), 0 0 18px rgba(2, 132, 199, 0.55);
+  border: 2px solid #0b0f19;
+}
+
+.branch-heading {
+  font-size: 16px;
+  font-weight: 700;
+  color: #38bdf8 !important;
+  margin-bottom: 8px !important;
+}
+
+.branch-content {
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.branch-list {
+  padding-left: 18px;
+  margin-bottom: 0;
+}
+
+.branch-list li {
+  margin-bottom: 5px;
+}
+
+.branch-list li:last-child {
+  margin-bottom: 0;
+}
+
+.tech-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 4px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+@media (max-width: 576px) {
+  .project-tree-item {
+    padding: 22px 20px;
+  }
+  .project-tree-title {
+    font-size: 20px;
+  }
+  .project-tree-branches {
+    margin-left: 8px;
+    padding-left: 22px;
+  }
+  .project-branch-node::before {
+    left: -29px;
+  }
 }
 
 /* Custom Scrollbar for back card details */

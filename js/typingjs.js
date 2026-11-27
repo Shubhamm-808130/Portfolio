@@ -1,20 +1,56 @@
-// Contact form handling
+// Contact form handling (Web3Forms integration)
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
-    // Get form values
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const subject = document.getElementById('subject').value;
-    const message = document.getElementById('message').value;
-    
-    // Simple validation
-    if (name && email && subject && message) {
-      alert('Thank you for your message! I will get back to you soon.');
-      contactForm.reset();
+
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+    const formData = new FormData(contactForm);
+    const payload = Object.fromEntries(formData.entries());
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    if (formStatus) {
+      formStatus.style.display = 'none';
+    }
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        if (formStatus) {
+          formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+          formStatus.style.color = '#4ade80';
+          formStatus.style.display = 'block';
+        }
+        contactForm.reset();
+      } else {
+        throw new Error(result.message || 'Something went wrong. Please try again.');
+      }
+    } catch (error) {
+      if (formStatus) {
+        formStatus.textContent = 'Failed to send message. Please try again later.';
+        formStatus.style.color = '#f87171';
+        formStatus.style.display = 'block';
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
     }
   });
 }
@@ -35,29 +71,27 @@ function unflipCard(btn) {
   }
 }
 
-// Stop video playback when modal is closed
+// Stop video playback when any demo modal is closed
 document.addEventListener('DOMContentLoaded', () => {
-  const videoModalEl = document.getElementById('videoModal');
-  if (videoModalEl) {
-    videoModalEl.addEventListener('hidden.bs.modal', () => {
-      const video = document.getElementById('demoVideo');
-      if (video) {
-        video.pause();
-        video.currentTime = 0; // Reset video position to start
-      }
-    });
-  }
+  const modalVideoPairs = [
+    { modalId: 'videoModal', videoId: 'demoVideo' },
+    { modalId: 'auraTypeVideoModal', videoId: 'auraTypeVideo' },
+    { modalId: 'varanasiWebsiteModal', videoId: 'varanasiWebsiteVideo' },
+    { modalId: 'varanasiAdminModal', videoId: 'varanasiAdminVideo' }
+  ];
 
-  const auraTypeModalEl = document.getElementById('auraTypeVideoModal');
-  if (auraTypeModalEl) {
-    auraTypeModalEl.addEventListener('hidden.bs.modal', () => {
-      const video = document.getElementById('auraTypeVideo');
-      if (video) {
-        video.pause();
-        video.currentTime = 0; // Reset video position to start
-      }
-    });
-  }
+  modalVideoPairs.forEach(({ modalId, videoId }) => {
+    const modalEl = document.getElementById(modalId);
+    if (modalEl) {
+      modalEl.addEventListener('hidden.bs.modal', () => {
+        const video = document.getElementById(videoId);
+        if (video) {
+          video.pause();
+          video.currentTime = 0; // Reset video position to start
+        }
+      });
+    }
+  });
 
   // Interactive skills background watermark and ambient center glow effect
   const skillsSection = document.getElementById('skills');
@@ -83,6 +117,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const existingFlyingLogos = skillsSection.querySelectorAll('.flying-giant-logo');
         existingFlyingLogos.forEach(el => el.remove());
 
+        // Ensure no other skill remains in active-icon state
+        skills.forEach(s => {
+          if (s !== skill) {
+            s.classList.remove('active-icon');
+            s.style.removeProperty('min-width');
+          }
+        });
+
         // Lock the current badge width dynamically to prevent resize flicker
         const currentWidth = skill.offsetWidth;
         skill.style.minWidth = `${currentWidth}px`;
@@ -94,8 +136,9 @@ document.addEventListener('DOMContentLoaded', () => {
         skillsSection.classList.add('skills-active-state');
         
         // Show giant watermark (letters spaced out evenly, logo sitting behind center, 90% visible)
+        const fullName = skill.getAttribute('data-full-name');
         const skillTextEl = skill.querySelector('.skill-text');
-        const text = skillTextEl ? skillTextEl.textContent.trim() : skill.textContent.trim();
+        const text = (fullName || (skillTextEl ? skillTextEl.textContent.trim() : skill.textContent.trim())).toUpperCase();
         const len = text.length;
         
         let fontSize = '8vw';
@@ -105,15 +148,33 @@ document.addEventListener('DOMContentLoaded', () => {
           fontSize = '13vw';
         } else if (len <= 7) {
           fontSize = '10vw';
+        } else if (len > 15) {
+          fontSize = '4.2vw';
+        } else if (len > 10) {
+          fontSize = '6vw';
         }
 
-        // Render each letter as an independent styled span
-        let lettersHTML = '';
-        for (let i = 0; i < len; i++) {
-          lettersHTML += `<span class="watermark-letter" style="font-size: ${fontSize};">${text[i]}</span>`;
+        // Render words and letters cleanly (supports multi-word stacking on mobile)
+        const words = text.split(' ');
+        if (words.length > 1) {
+          watermark.classList.add('multi-word');
+          let wordsHTML = '';
+          words.forEach(word => {
+            let wordLettersHTML = '';
+            for (let i = 0; i < word.length; i++) {
+              wordLettersHTML += `<span class="watermark-letter" style="font-size: ${fontSize};">${word[i]}</span>`;
+            }
+            wordsHTML += `<div class="watermark-word">${wordLettersHTML}</div>`;
+          });
+          watermark.innerHTML = wordsHTML;
+        } else {
+          watermark.classList.remove('multi-word');
+          let lettersHTML = '';
+          for (let i = 0; i < len; i++) {
+            lettersHTML += `<span class="watermark-letter" style="font-size: ${fontSize};">${text[i]}</span>`;
+          }
+          watermark.innerHTML = lettersHTML;
         }
-
-        watermark.innerHTML = lettersHTML;
         watermark.style.setProperty('--watermark-color', glowColor);
         watermark.classList.add('active');
         
@@ -257,8 +318,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const typewriterElement = document.getElementById('typewriter');
   if (typewriterElement) {
     const phrases = [
+      "AI-Assisted Web & Software Developer",
       "Full Stack PHP & MySQL Developer",
-      "PHP & MySQL Backend Developer",
+      "Node.js & Express Developer",
       "Responsive UI/UX Designer",
       "JavaScript Specialist",
       "Web Application Creator"
