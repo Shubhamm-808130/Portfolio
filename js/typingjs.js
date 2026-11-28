@@ -737,4 +737,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateCoverflow(0);
   }
+
+  // Live Count-Up Animation for Stats Section (4+, 10+, 100%)
+  const statsSection = document.getElementById('statsSection');
+  const statCounters = document.querySelectorAll('.stat-counter');
+
+  if (statsSection && statCounters.length > 0) {
+    const animateCounters = () => {
+      const duration = 1200;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - progress, 3); // Smooth ease-out
+
+        statCounters.forEach((el) => {
+          const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+          const suffix = el.getAttribute('data-suffix') || '';
+          const currentVal = Math.round(eased * target);
+          el.textContent = `${currentVal}${suffix}`;
+        });
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounters();
+        } else {
+          statCounters.forEach((el) => {
+            const suffix = el.getAttribute('data-suffix') || '';
+            el.textContent = `0${suffix}`;
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    statsObserver.observe(statsSection);
+  }
 });
