@@ -1,4 +1,4 @@
-// Contact form handling (Web3Forms integration)
+﻿// Contact form handling (Web3Forms integration)
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
@@ -53,22 +53,6 @@ if (contactForm) {
       }
     }
   });
-}
-
-// Flip card function (Add .flipped class to flip-card)
-function flipCard(btn) {
-  const card = btn.closest('.flip-card');
-  if (card) {
-    card.classList.add('flipped');
-  }
-}
-
-// Unflip card function (Remove .flipped class)
-function unflipCard(btn) {
-  const card = btn.closest('.flip-card');
-  if (card) {
-    card.classList.remove('flipped');
-  }
 }
 
 // Stop video playback when any demo modal is closed
@@ -273,6 +257,22 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     
     initLogos();
+
+    // Interactive kick/bounce when mouse touches or user taps a floating logo
+    floatingLogos.forEach((logo, index) => {
+      const kickLogo = () => {
+        const data = logoData[index];
+        if (!data) return;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4.5 + Math.random() * 3.5;
+        data.vx = Math.cos(angle) * speed;
+        data.vy = Math.sin(angle) * speed;
+      };
+
+      logo.addEventListener('mouseenter', kickLogo);
+      logo.addEventListener('click', kickLogo);
+      logo.addEventListener('touchstart', kickLogo, { passive: true });
+    });
     
     window.addEventListener('resize', () => {
       initLogos();
@@ -284,6 +284,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const containerHeight = skillsSection.clientHeight;
         
         logoData.forEach(logo => {
+          // Smoothly damp high-speed bursts back to gentle floating drift
+          const currentSpeed = Math.hypot(logo.vx, logo.vy);
+          if (currentSpeed > 0.75) {
+            logo.vx *= 0.975;
+            logo.vy *= 0.975;
+          }
+
           logo.x += logo.vx;
           logo.y += logo.vy;
           
@@ -366,5 +373,364 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     
     setTimeout(type, 500); // Initial delay before animation starts
+  }
+
+  // Scroll-driven single-stage sticky card transitions for Projects
+  const projectRunway = document.querySelector('.projects-tree-container');
+  const projectStickyWrapper = document.querySelector('.projects-sticky-wrapper');
+  const projectStage = document.querySelector('.projects-sticky-stage');
+  const projectCards = document.querySelectorAll('.projects-sticky-stage .project-tree-item');
+
+  if (projectRunway && projectStickyWrapper && projectStage && projectCards.length > 0) {
+    const totalCards = projectCards.length;
+    const transitions = totalCards - 1;
+    let scrollRafPending = false;
+
+    const easeInOut = (t) => t * t * (3 - 2 * t);
+
+    // Match stage height to the tallest card (Project 4) natural height without inner scrollbar
+    const syncStageHeight = () => {
+      let maxCardHeight = 0;
+      projectCards.forEach((card) => {
+        const prevHeight = card.style.height;
+        const prevBottom = card.style.bottom;
+        card.style.bottom = 'auto';
+        card.style.height = 'auto';
+        const h = card.offsetHeight;
+        if (h > maxCardHeight) maxCardHeight = h;
+        card.style.bottom = prevBottom;
+        card.style.height = prevHeight;
+      });
+      if (maxCardHeight > 0) {
+        if (window.innerWidth <= 768) {
+          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 170)}px`;
+        } else {
+          projectStage.style.height = `${maxCardHeight}px`;
+        }
+      }
+    };
+
+    const updateProjectStage = () => {
+      scrollRafPending = false;
+      const stickyTop = 80;
+      const runwayRect = projectRunway.getBoundingClientRect();
+      const maxScroll = Math.max(1, projectRunway.offsetHeight - projectStickyWrapper.offsetHeight);
+      const scrolled = Math.min(maxScroll, Math.max(0, stickyTop - runwayRect.top));
+      const progress = scrolled / maxScroll; // 0.0 to 1.0 across all projects
+
+      if (transitions <= 0) return;
+
+      const segmentLen = 1 / transitions;
+      const activeSegment = Math.min(transitions - 1, Math.floor(progress / segmentLen));
+      const localP = Math.min(1, Math.max(0, (progress - activeSegment * segmentLen) / segmentLen));
+
+      // First 35% of each segment is a calm dwell zone so small scrolls don't jump cards
+      const dwellRatio = 0.35;
+      const rawT = localP <= dwellRatio ? 0 : (localP - dwellRatio) / (1 - dwellRatio);
+      const t = easeInOut(Math.min(1, Math.max(0, rawT)));
+
+      projectCards.forEach((card, index) => {
+        card.style.zIndex = index + 1;
+
+        if (index < activeSegment) {
+          // Already passed cards stay hidden behind
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.92) translateY(-24px)';
+          card.style.pointerEvents = 'none';
+        } else if (index === activeSegment) {
+          // Current active card (fades & scales back as next card rises inside the frame)
+          const opacity = 1 - t;
+          const scale = 1 - t * 0.08;
+          const translateY = -t * 24;
+          card.style.opacity = opacity.toFixed(3);
+          card.style.transform = `scale(${scale.toFixed(3)}) translateY(${translateY.toFixed(1)}px)`;
+          card.style.pointerEvents = t > 0.5 ? 'none' : 'auto';
+        } else if (index === activeSegment + 1) {
+          // Next incoming card rises up inside the exact same card box
+          const translateY = (1 - t) * 100;
+          card.style.opacity = t.toFixed(3);
+          card.style.transform = `translateY(${translateY.toFixed(1)}%)`;
+          card.style.pointerEvents = t > 0.5 ? 'auto' : 'none';
+        } else {
+          // Upcoming cards wait below inside overflow: hidden
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(100%)';
+          card.style.pointerEvents = 'none';
+        }
+      });
+    };
+
+    const onScrollOrResize = () => {
+      if (!scrollRafPending) {
+        scrollRafPending = true;
+        requestAnimationFrame(updateProjectStage);
+      }
+    };
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', () => {
+      syncStageHeight();
+      onScrollOrResize();
+    }, { passive: true });
+    syncStageHeight();
+    updateProjectStage();
+  }
+
+  // Active Navbar Underline ScrollSpy + Vivo Floating Left Sidebar
+  const mainNavbar = document.querySelector('.navbar');
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+  const vivoSideNav = document.getElementById('vivoSideNav');
+  const vivoNavItems = document.querySelectorAll('.vivo-nav-item');
+  const aboutSection = document.getElementById('about');
+
+  const spySections = Array.from(navLinks)
+    .map(link => {
+      const id = link.getAttribute('href');
+      return id && id.startsWith('#') ? { id, link, el: document.querySelector(id) } : null;
+    })
+    .filter(item => item && item.el);
+
+  const updateActiveNavLink = () => {
+    const scrollMarker = window.innerHeight * 0.35;
+    let activeId = null;
+
+    spySections.forEach(({ id, el }) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= scrollMarker) {
+        activeId = id;
+      }
+    });
+
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
+      activeId = spySections[spySections.length - 1]?.id || activeId;
+    }
+
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === activeId);
+    });
+
+    // Vivo Side Nav: appear at the exact moment About gets highlighted in header, then hide top header
+    if (vivoSideNav && aboutSection) {
+      const aboutRect = aboutSection.getBoundingClientRect();
+      const hasReachedAbout = activeId !== null;
+      vivoSideNav.classList.toggle('is-visible', hasReachedAbout);
+
+      if (mainNavbar) {
+        mainNavbar.classList.toggle('navbar-hidden', hasReachedAbout);
+      }
+
+      const isPastAbout = aboutRect.bottom <= window.innerHeight * 0.25;
+      vivoSideNav.classList.toggle('is-collapsed', isPastAbout);
+
+      vivoNavItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('data-section') === activeId);
+      });
+    }
+  };
+
+  let navRafPending = false;
+  window.addEventListener('scroll', () => {
+    if (!navRafPending) {
+      navRafPending = true;
+      requestAnimationFrame(() => {
+        navRafPending = false;
+        updateActiveNavLink();
+      });
+    }
+  }, { passive: true });
+  updateActiveNavLink();
+
+  // Scroll-Driven Book Page-Flip Animation for Experience Section
+  const expRunway = document.querySelector('.experience-book-runway');
+  const expSticky = document.querySelector('.experience-sticky-wrapper');
+  const expStage = document.querySelector('.experience-book-stage');
+  const expPage1 = document.querySelector('.exp-page-1');
+  const expPage2 = document.querySelector('.exp-page-2');
+  const expSliderThumb = document.querySelector('.exp-scroll-slider-thumb');
+
+  if (expRunway && expSticky && expStage && expPage1 && expPage2) {
+    let expRafPending = false;
+    const easeInOut = (t) => t * t * (3 - 2 * t);
+
+    const syncExpHeight = () => {
+      expPage1.style.height = 'auto';
+      expPage2.style.height = 'auto';
+      const maxH = Math.max(expPage1.scrollHeight, expPage2.scrollHeight);
+      expPage1.style.height = '100%';
+      expPage2.style.height = '100%';
+      if (maxH > 0) {
+        expStage.style.height = `${Math.min(maxH, window.innerHeight - 180)}px`;
+      }
+    };
+
+    const updateExpBook = () => {
+      expRafPending = false;
+      const stickyTop = 90;
+      const runwayRect = expRunway.getBoundingClientRect();
+      const maxScroll = Math.max(1, expRunway.offsetHeight - expSticky.offsetHeight);
+      const scrolled = Math.min(maxScroll, Math.max(0, stickyTop - runwayRect.top));
+      const progress = scrolled / maxScroll; // 0 to 1
+
+      // Dwell on Page 1 (0..0.25), flip page (0.25..0.80), dwell on Page 2 (0.80..1.0)
+      const rawT = progress <= 0.25 ? 0 : progress >= 0.8 ? 1 : (progress - 0.25) / 0.55;
+      const t = easeInOut(rawT);
+
+      // Page 1 flips open/away to the left like turning a book page
+      expPage1.style.zIndex = '2';
+      expPage1.style.transform = `rotateY(${(-t * 115).toFixed(2)}deg)`;
+      expPage1.style.opacity = Math.max(0, 1 - t * 1.25).toFixed(3);
+      expPage1.style.pointerEvents = t > 0.45 ? 'none' : 'auto';
+
+      // Page 2 sits cleanly underneath in the center and comes into full focus
+      expPage2.style.zIndex = '1';
+      expPage2.style.transform = `scale(${(0.94 + t * 0.06).toFixed(3)}) translateX(${((1 - t) * 18).toFixed(1)}px)`;
+      expPage2.style.opacity = Math.min(1, 0.2 + t * 0.8).toFixed(3);
+      expPage2.style.pointerEvents = t > 0.45 ? 'auto' : 'none';
+
+      // Sync iQOO-style bottom pill slider thumb (left half -> right half)
+      if (expSliderThumb) {
+        expSliderThumb.style.transform = `translateX(${(t * 100).toFixed(2)}%)`;
+      }
+    };
+
+    const onExpScroll = () => {
+      if (!expRafPending) {
+        expRafPending = true;
+        requestAnimationFrame(updateExpBook);
+      }
+    };
+
+    window.addEventListener('scroll', onExpScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      syncExpHeight();
+      onExpScroll();
+    }, { passive: true });
+
+    syncExpHeight();
+    updateExpBook();
+  }
+
+  // Certificates 3D Coverflow & Camera-Dial Ruler (Scroll-Driven, iQOO 15R Style)
+  const certRunway = document.querySelector('.cert-scroll-runway');
+  const certSticky = document.querySelector('.cert-sticky-wrapper');
+  const certCards = document.querySelectorAll('.cert-coverflow-card');
+  const certDialLabels = document.getElementById('certDialLabels');
+  const certDialBtns = document.querySelectorAll('.cert-dial-btn');
+  const certDialTicks = document.getElementById('certDialTicks');
+  const certStage = document.querySelector('.cert-coverflow-stage');
+
+  if (certCards.length > 0 && certDialBtns.length > 0) {
+    const totalCerts = certCards.length;
+    let activeCertIndex = -1;
+
+    // Generate ruler tick marks
+    if (certDialTicks) {
+      const totalTicks = 55;
+      let ticksHTML = '';
+      for (let i = 0; i < totalTicks; i++) {
+        ticksHTML += `<span class="cert-tick ${i % 5 === 0 ? 'major' : ''}"></span>`;
+      }
+      certDialTicks.innerHTML = ticksHTML;
+    }
+
+    const updateCoverflow = (newIndex) => {
+      const normalized = ((newIndex % totalCerts) + totalCerts) % totalCerts;
+      if (normalized === activeCertIndex) return;
+      activeCertIndex = normalized;
+
+      certCards.forEach((card, idx) => {
+        card.classList.remove('is-center', 'is-left', 'is-right', 'is-back');
+        const diff = (idx - activeCertIndex + totalCerts) % totalCerts;
+        if (diff === 0) {
+          card.classList.add('is-center');
+        } else if (diff === 1) {
+          card.classList.add('is-right');
+        } else if (diff === totalCerts - 1) {
+          card.classList.add('is-left');
+        } else {
+          card.classList.add('is-back');
+        }
+      });
+
+      certDialBtns.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === activeCertIndex);
+      });
+
+      // Center the active certificate's name directly under the center card & above the red needle
+      if (certDialLabels && certDialBtns[activeCertIndex]) {
+        const activeBtn = certDialBtns[activeCertIndex];
+        const btnCenter = activeBtn.offsetLeft + activeBtn.offsetWidth / 2;
+        certDialLabels.style.transform = `translateX(${-btnCenter}px)`;
+      }
+
+      // Slide ruler ticks cleanly under the fixed center red needle
+      if (certDialTicks) {
+        const stepPx = 48; // 5 ticks per certificate step
+        const centerOffset = -(certDialTicks.scrollWidth / 2) + (1.5 - activeCertIndex) * stepPx;
+        certDialTicks.style.transform = `translateX(${centerOffset}px)`;
+      }
+    };
+
+    // Scroll-driven switching through all certificates
+    if (certRunway && certSticky) {
+      let certRafPending = false;
+
+      const updateCertOnScroll = () => {
+        certRafPending = false;
+        const stickyTop = 85;
+        const runwayRect = certRunway.getBoundingClientRect();
+        const maxScroll = Math.max(1, certRunway.offsetHeight - certSticky.offsetHeight);
+        const scrolled = Math.min(maxScroll, Math.max(0, stickyTop - runwayRect.top));
+        const progress = scrolled / maxScroll; // 0 to 1
+        const targetIndex = Math.min(totalCerts - 1, Math.floor(progress * totalCerts));
+        updateCoverflow(targetIndex);
+      };
+
+      const onCertScroll = () => {
+        if (!certRafPending) {
+          certRafPending = true;
+          requestAnimationFrame(updateCertOnScroll);
+        }
+      };
+
+      window.addEventListener('scroll', onCertScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        const current = activeCertIndex;
+        activeCertIndex = -1;
+        updateCoverflow(current < 0 ? 0 : current);
+      }, { passive: true });
+    }
+
+    // Also keep click & swipe working seamlessly
+    certDialBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = parseInt(btn.getAttribute('data-cert-target'), 10);
+        if (!isNaN(target)) updateCoverflow(target);
+      });
+    });
+
+    certCards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        if (idx !== activeCertIndex) {
+          e.preventDefault();
+          updateCoverflow(idx);
+        }
+      });
+    });
+
+    if (certStage) {
+      let touchStartX = 0;
+      certStage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      certStage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          updateCoverflow(dx < 0 ? activeCertIndex + 1 : activeCertIndex - 1);
+        }
+      }, { passive: true });
+    }
+
+    updateCoverflow(0);
   }
 });

@@ -39,7 +39,7 @@ body {
   font-family: 'Poppins', sans-serif;
   background: radial-gradient(circle at 10% 20%, #1e293b 0%, #0f172a 40%, #090d16 75%, #020617 100%) !important; /* Premium dark macOS/iOS gradient */
   color: var(--white);
-  overflow-x: hidden;
+  overflow-x: clip; /* Preserves position: sticky while preventing horizontal scroll */
 }
 
 a {
@@ -73,7 +73,17 @@ NAVBAR
 .navbar {
   background-color: var(--bg-color) !important;
   border-bottom: 1px solid var(--border);
-  padding: 15px 0;
+  padding: 18px 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+@media (min-width: 1200px) {
+  .navbar.navbar-hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition-delay: 0.22s;
+  }
 }
 
 .navbar-brand {
@@ -114,8 +124,14 @@ NAVBAR
   transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
   color: var(--primary) !important;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
 }
 
 .nav-link:hover::after {
@@ -139,10 +155,10 @@ NAVBAR
 HERO SECTION
 ======================*/
 .hero {
-  min-height: 80vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
-  padding-top: 80px;
+  padding-top: 85px;
   position: relative;
   overflow: hidden;
 }
@@ -304,29 +320,6 @@ CUSTOM CARDS
 }
 
 /*======================
-STATS SECTION
-======================*/
-.stats-box {
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 30px 15px;
-  box-shadow: var(--shadow);
-}
-
-.stats-box h1 {
-  font-size: 44px;
-  font-weight: 700;
-  color: var(--primary);
-}
-
-.stats-box p {
-  margin-top: 5px;
-  font-size: 16px;
-  color: var(--text);
-}
-
-/*======================
 DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
 ======================*/
 #skills {
@@ -335,8 +328,8 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   position: relative;
   overflow: hidden;
-  padding: 95px 0; /* Balanced height for skills section */
-  min-height: 410px;
+  padding: 112px 0; /* Slightly increased height */
+  min-height: 455px;
 }
 
 /* /* Ambient light glow emitting from the center giant logo */
@@ -423,9 +416,6 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
   .skills-bg-watermark.multi-word .watermark-letter {
     font-size: 8.5vw !important; /* Keeps ARTIFICIAL & INTELLIGENCE neatly inside screen */
   }
-  .watermark-icon {
-    font-size: 130px !important;
-  }
 }
 
 /* Independent floating background logos with 90% visibility and color glows */
@@ -435,20 +425,26 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
   font-size: 64px; /* Increased logo size for better visibility */
   opacity: 0.9 !important; /* 90% visibility as requested! */
   filter: drop-shadow(0 0 15px var(--brand-color)); /* Bright neon glow */
-  z-index: 1;
-  pointer-events: none;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
   will-change: transform;
   transition: opacity 0.4s ease;
 }
 
 .floating-logo i {
   display: inline-block;
-  transition: transform 0.4s ease;
+  transition: transform 0.3s ease;
+}
+
+.floating-logo:hover i {
+  transform: scale(1.22);
 }
 
 /* Hide all background floating logos when any skill is active (hovered/tapped) */
 .skills-active-state .floating-logo {
   opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .skills-active-state .floating-logo i {
@@ -493,11 +489,6 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
   border-color: var(--primary);
   color: #ffffff;
   box-shadow: 0 0 15px rgba(2, 132, 199, 0.4);
-}
-
-/* Pause background floating logos when a skill is active/hovered */
-.skills-active-state .floating-logo {
-  animation-play-state: paused;
 }
 
 /* Hide all other skill badges while one is hovered/active so background name is clearly visible */
@@ -560,63 +551,6 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
     transform: translate(-50%, -50%) scale(1.6);
     opacity: 0;
   }
-}
-
-/*======================
-PROJECT DETAIL
-======================*/
-.project-image {
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin-bottom: 15px;
-  border: 1px solid var(--border);
-}
-
-.project-image img {
-  width: 100%;
-}
-
-.project-btn {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 10px 24px;
-  border-radius: var(--radius);
-  background-color: var(--primary);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.project-btn:hover {
-  background-color: var(--secondary);
-  color: #ffffff;
-}
-
-.badge-custom {
-  background-color: var(--primary);
-  padding: 6px 14px;
-  border-radius: 20px;
-  color: #ffffff;
-  font-weight: 600;
-  margin: 4px;
-  display: inline-block;
-  font-size: 14px;
-}
-
-/*======================
-EXPERIENCE / EDUCATION CARD ICON
-======================*/
-.card-icon {
-  width: 60px;
-  height: 60px;
-  background-color: var(--primary);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 50%;
-  margin: auto;
-  margin-bottom: 15px;
-  font-size: 24px;
-  color: white;
 }
 
 /*======================
@@ -698,9 +632,6 @@ RESPONSIVE MEDIA QUERIES
     aspect-ratio: 1 / 1;
     margin-top: 40px;
   }
-  .stats-box {
-    margin-bottom: 20px;
-  }
   .card-custom {
     margin-bottom: 20px;
   }
@@ -736,45 +667,55 @@ RESPONSIVE MEDIA QUERIES
   .section h2 {
     font-size: 28px;
   }
-  .stats-box h1 {
-    font-size: 32px;
-  }
-}
-
-/* Toggle Details Button Style */
-.btn-toggle {
-  background: transparent;
-  border: 1px solid var(--primary);
-  color: var(--primary);
-  padding: 6px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-.btn-toggle:hover {
-  background-color: rgba(2, 132, 199, 0.08);
 }
 
 /*======================
-PROJECT TREE TIMELINE LAYOUT
+PROJECT TREE TIMELINE LAYOUT (SINGLE STICKY STAGE)
 ======================*/
 .projects-tree-container {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+  position: relative;
+  height: 360vh; /* Generous scroll runway so transitions are smooth and not too fast */
   max-width: 960px;
   margin: 0 auto;
 }
 
-.project-tree-item {
-  padding: 32px 36px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.projects-sticky-wrapper {
+  position: sticky;
+  top: 80px;
 }
 
-.project-tree-item:hover {
-  transform: translateY(-4px);
+.projects-sticky-stage {
+  position: relative;
+  height: 580px; /* Dynamically matched in JS to tallest card (Project 4) */
+  overflow: hidden; /* Clips incoming card cleanly inside the same card frame */
+  border-radius: var(--radius);
+}
+
+.project-tree-item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 28px 34px;
+  background: linear-gradient(135deg, rgba(17, 25, 43, 0.96) 0%, rgba(11, 15, 25, 0.98) 100%) !important;
+  overflow: hidden;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+@media (max-width: 768px) {
+  .project-tree-item {
+    overflow-y: auto; /* Allow scroll only on narrow mobile screens if needed */
+  }
+}
+
+.project-tree-item::-webkit-scrollbar {
+  width: 5px;
+}
+
+.project-tree-item::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.4);
+  border-radius: 10px;
 }
 
 .project-tree-header {
@@ -913,18 +854,367 @@ PROJECT TREE TIMELINE LAYOUT
   }
 }
 
-/* Custom Scrollbar for back card details */
-.scroll-details {
-  max-height: 165px; /* Restricts details height to prevent card overflow */
+/*======================
+EXPERIENCE BOOK PAGE-FLIP SCROLL ANIMATION
+======================*/
+.experience-book-runway {
+  position: relative;
+  height: 210vh;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.experience-sticky-wrapper {
+  position: sticky;
+  top: 90px;
+}
+
+.experience-book-stage {
+  position: relative;
+  perspective: 1800px;
+  height: 320px; /* Dynamically synced in JS to taller card */
+}
+
+.exp-book-page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(17, 25, 43, 0.96) 0%, rgba(11, 15, 25, 0.98) 100%) !important;
+  border-left: 3px solid rgba(2, 132, 199, 0.6) !important; /* Book spine accent */
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
   overflow-y: auto;
-  padding-right: 5px;
 }
 
-.scroll-details::-webkit-scrollbar {
-  width: 4px;
+/* iQOO-style Bottom Pill Progress Slider */
+.exp-scroll-slider {
+  width: 180px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  margin: 28px auto 0;
+  overflow: hidden;
+  position: relative;
 }
 
-.scroll-details::-webkit-scrollbar-thumb {
-  background: var(--primary);
-  border-radius: 4px;
+.exp-scroll-slider-thumb {
+  width: 50%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  will-change: transform;
+}
+
+/*======================
+CERTIFICATES 3D COVERFLOW & DIAL RULER (iQOO 15R STYLE)
+======================*/
+.cert-scroll-runway {
+  position: relative;
+  height: 280vh;
+}
+
+.cert-sticky-wrapper {
+  position: sticky;
+  top: 85px;
+}
+
+.cert-coverflow-stage {
+  position: relative;
+  height: 375px;
+  perspective: 1400px;
+  max-width: 960px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.cert-coverflow-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 410px;
+  max-width: 84vw;
+  height: 330px;
+  background: linear-gradient(135deg, rgba(17, 25, 43, 0.96) 0%, rgba(11, 15, 25, 0.98) 100%) !important;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease, box-shadow 0.55s ease;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.cert-coverflow-card.is-center {
+  transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+  z-index: 5;
+  opacity: 1;
+  filter: brightness(1);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 25px rgba(2, 132, 199, 0.25) !important;
+}
+
+.cert-coverflow-card.is-left {
+  transform: translate(-115%, -50%) scale(0.84) rotateY(16deg);
+  z-index: 3;
+  opacity: 0.78;
+  filter: brightness(0.55);
+  cursor: pointer;
+}
+
+.cert-coverflow-card.is-right {
+  transform: translate(15%, -50%) scale(0.84) rotateY(-16deg);
+  z-index: 3;
+  opacity: 0.78;
+  filter: brightness(0.55);
+  cursor: pointer;
+}
+
+.cert-coverflow-card.is-back {
+  transform: translate(-50%, -50%) scale(0.72) translateZ(-180px);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cert-dial-labels-viewport {
+  position: relative;
+  width: 560px;
+  max-width: 92vw;
+  height: 36px;
+  margin: 22px auto 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+}
+
+.cert-dial-labels {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  white-space: nowrap;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cert-dial-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 6px;
+  flex-shrink: 0;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.cert-dial-btn:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cert-dial-btn.active {
+  color: #ffffff;
+  font-weight: 700;
+  transform: scale(1.06);
+}
+
+.cert-dial-ruler {
+  position: relative;
+  width: 340px;
+  max-width: 90vw;
+  height: 28px;
+  margin: 10px auto 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+}
+
+.cert-dial-needle {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 20px;
+  background: #ef4444;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+  z-index: 3;
+}
+
+.cert-dial-ticks {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 22px;
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cert-tick {
+  width: 1.5px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+  border-radius: 1px;
+}
+
+.cert-tick.major {
+  height: 16px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 576px) {
+  .cert-coverflow-stage {
+    height: 335px;
+    overflow: hidden;
+  }
+  .cert-coverflow-card {
+    width: 305px;
+    height: 295px;
+  }
+  .cert-coverflow-card.is-left {
+    transform: translate(-92%, -50%) scale(0.8) rotateY(14deg);
+  }
+  .cert-coverflow-card.is-right {
+    transform: translate(-8%, -50%) scale(0.8) rotateY(-14deg);
+  }
+  .cert-dial-labels {
+    gap: 14px;
+  }
+  .cert-dial-btn {
+    font-size: 14px;
+  }
+}
+
+/*======================
+VIVO X300 ULTRA STYLE FLOATING LEFT SIDEBAR (PORTFOLIO THEME)
+======================*/
+.vivo-side-nav {
+  position: fixed;
+  left: 38px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-24px);
+  z-index: 950;
+  width: 148px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 8px;
+  background: linear-gradient(135deg, rgba(17, 25, 43, 0.92) 0%, rgba(11, 15, 25, 0.95) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  border-radius: 23px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(2, 132, 199, 0.12);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease,
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+              padding 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+              gap 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+.vivo-side-nav.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+}
+
+.vivo-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  width: 100%;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+              background-color 0.35s ease 0.38s,
+              color 0.35s ease 0.38s;
+}
+
+.vivo-nav-item:hover {
+  color: #ffffff;
+}
+
+.vivo-nav-item.active {
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.vivo-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 0.42s ease 0.38s;
+}
+
+.vivo-dash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 4px;
+  opacity: 0;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.42);
+  pointer-events: none;
+  box-shadow: none;
+  transition: opacity 0.18s ease 0s, width 0.4s ease, background-color 0.4s ease;
+}
+
+/* Smoothly collapsed compact capsule state */
+.vivo-side-nav.is-collapsed:not(:hover) {
+  width: 46px;
+  gap: 4px;
+  padding: 16px 6px;
+}
+
+.vivo-side-nav.is-collapsed:not(:hover) .vivo-nav-item {
+  height: 14px;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+              background-color 0.22s ease 0s;
+}
+
+.vivo-side-nav.is-collapsed:not(:hover) .vivo-label {
+  opacity: 0;
+  transition: opacity 0.22s ease 0s;
+}
+
+.vivo-side-nav.is-collapsed:not(:hover) .vivo-dash {
+  opacity: 1;
+  transition: opacity 0.42s ease 0.45s, width 0.4s ease, background-color 0.4s ease;
+}
+
+.vivo-side-nav.is-collapsed:not(:hover) .vivo-nav-item.active .vivo-dash {
+  width: 14px;
+  height: 5.5px;
+  background: #38bdf8;
+  box-shadow: none;
+}
+
+@media (max-width: 1199px) {
+  .vivo-side-nav {
+    display: none;
+  }
 }

@@ -38,6 +38,10 @@
 
           <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
 
+          <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
+
+          <li class="nav-item"><a href="#certificates" class="nav-link">Certificates</a></li>
+
           <li class="nav-item"><a href="#education" class="nav-link">Education</a></li>
 
           <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
@@ -48,6 +52,38 @@
 
     </div>
   </nav>
+
+  <!-- VIVO-STYLE FLOATING LEFT SIDE NAVIGATION -->
+  <aside class="vivo-side-nav" id="vivoSideNav" aria-label="Section Navigation">
+    <a href="#about" class="vivo-nav-item active" data-section="#about">
+      <span class="vivo-dash"></span>
+      <span class="vivo-label">About</span>
+    </a>
+    <a href="#skills" class="vivo-nav-item" data-section="#skills">
+      <span class="vivo-dash"></span>
+      <span class="vivo-label">Skills</span>
+    </a>
+    <a href="#projects" class="vivo-nav-item" data-section="#projects">
+      <span class="vivo-dash"></span>
+      <span class="vivo-label">Projects</span>
+    </a>
+    <a href="#experience" class="vivo-nav-item" data-section="#experience">
+      <span class="vivo-dash"></span>
+      <span class="vivo-label">Experience</span>
+    </a>
+    <a href="#certificates" class="vivo-nav-item" data-section="#certificates">
+      <span class="vivo-dash"></span>
+      <span class="vivo-label">Certificates</span>
+    </a>
+    <a href="#education" class="vivo-nav-item" data-section="#education">
+      <span class="vivo-dash"></span>
+      <span class="vivo-label">Education</span>
+    </a>
+    <a href="#contact" class="vivo-nav-item" data-section="#contact">
+      <span class="vivo-dash"></span>
+      <span class="vivo-label">Contact</span>
+    </a>
+  </aside>
 
   <!-- HERO -->
 
@@ -214,11 +250,13 @@
 
     <div class="container">
 
-      <h2 class="text-center mb-5">
-        Projects
-      </h2>
-
       <div class="projects-tree-container">
+        <div class="projects-sticky-wrapper">
+          <h2 class="text-center mb-4">
+            Projects
+          </h2>
+
+          <div class="projects-sticky-stage">
 
         <!-- 1. Laddoo E-Commerce Website -->
         <div class="project-tree-item card-custom">
@@ -273,103 +311,10 @@
           </div>
         </div>
 
-        <!-- 2. MediBill Pro -->
+        <!-- 2. Varanasi Tour & Travel Website -->
         <div class="project-tree-item card-custom">
           <div class="project-tree-header">
-            <h3 class="project-tree-title"><span class="project-num">2.</span> MediBill Pro</h3>
-            <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal">
-              Watch Demo <i class="fas fa-play ms-1"></i>
-            </button>
-          </div>
-
-          <div class="project-tree-branches">
-            <!-- Branch 1: Tech Stack -->
-            <div class="project-branch-node">
-              <h5 class="branch-heading">Tech Stack :</h5>
-              <div class="branch-content tech-tags-wrap">
-                <span class="tech-badge">Electron.js</span>
-                <span class="tech-badge">React.js</span>
-                <span class="tech-badge">TypeScript / JS</span>
-                <span class="tech-badge">Node.js &amp; Express</span>
-                <span class="tech-badge">SQLite</span>
-                <span class="tech-badge">HTML5 &amp; CSS3</span>
-              </div>
-            </div>
-
-            <!-- Branch 2: Project Details -->
-            <div class="project-branch-node">
-              <h5 class="branch-heading">Project Details :</h5>
-              <div class="branch-content">
-                <p class="mb-0">High-performance offline desktop Pharmacy Management &amp; Billing System built with Electron.js shell running a React UI and sandboxed Node/Express backend.</p>
-              </div>
-            </div>
-
-            <!-- Branch 3: Key Functions -->
-            <div class="project-branch-node">
-              <h5 class="branch-heading">Key Functions :</h5>
-              <div class="branch-content">
-                <ul class="branch-list">
-                  <li><strong>Fast Billing:</strong> Hotkey-driven quick search, automatic CGST/SGST calculations, and printable invoices.</li>
-                  <li><strong>Stock &amp; Expiry Tracking:</strong> Track batch numbers, expiry alerts, rack locations, and CSV imports.</li>
-                  <li><strong>Low Stock Alerts:</strong> Real-time dashboard warning notifications for depleting medicines.</li>
-                  <li><strong>Credit Ledger:</strong> Log customer dues and complete payment history.</li>
-                  <li><strong>Offline Security:</strong> Secure local JWT-authenticated APIs &amp; offline security question recovery.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. AuraType -->
-        <div class="project-tree-item card-custom">
-          <div class="project-tree-header">
-            <h3 class="project-tree-title"><span class="project-num">3.</span> AuraType Typing Master</h3>
-            <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#auraTypeVideoModal">
-              Watch Demo <i class="fas fa-play ms-1"></i>
-            </button>
-          </div>
-
-          <div class="project-tree-branches">
-            <!-- Branch 1: Tech Stack -->
-            <div class="project-branch-node">
-              <h5 class="branch-heading">Tech Stack :</h5>
-              <div class="branch-content tech-tags-wrap">
-                <span class="tech-badge">Electron.js</span>
-                <span class="tech-badge">Node.js</span>
-                <span class="tech-badge">JavaScript (ES6+)</span>
-                <span class="tech-badge">HTML5 &amp; CSS3</span>
-                <span class="tech-badge">Electron-Builder</span>
-                <span class="tech-badge">LocalStorage</span>
-              </div>
-            </div>
-
-            <!-- Branch 2: Project Details -->
-            <div class="project-branch-node">
-              <h5 class="branch-heading">Project Details :</h5>
-              <div class="branch-content">
-                <p class="mb-0">Native Windows offline Desktop Typing Master application packaged as an <code>.exe</code> installer, supporting dynamic bilingual layouts (English &amp; Hindi).</p>
-              </div>
-            </div>
-
-            <!-- Branch 3: Key Functions -->
-            <div class="project-branch-node">
-              <h5 class="branch-heading">Key Functions :</h5>
-              <div class="branch-content">
-                <ul class="branch-list">
-                  <li><strong>Bilingual Guide:</strong> English (QWERTY) &amp; Hindi (Mangal Inscript) layouts with an interactive virtual keyboard.</li>
-                  <li><strong>Error-Lock Engine:</strong> Strict typing engine that halts cursor progress on typos to enforce 100% accuracy and finger placement.</li>
-                  <li><strong>Weakness Logger:</strong> Tracks mistyped words in LocalStorage to automatically generate custom practice drills.</li>
-                  <li><strong>Centered Scroll &amp; Lesson Engine:</strong> Keeps the active line centered in viewport with structured lesson navigation.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Varanasi Tour & Travel Website -->
-        <div class="project-tree-item card-custom">
-          <div class="project-tree-header">
-            <h3 class="project-tree-title"><span class="project-num">4.</span> Varanasi Tour &amp; Travel Website</h3>
+            <h3 class="project-tree-title"><span class="project-num">2.</span> Varanasi Tour &amp; Travel Website</h3>
             <div class="d-flex flex-wrap gap-2 project-tree-actions">
               <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#varanasiWebsiteModal">
                 Website Demo <i class="fas fa-play ms-1"></i>
@@ -428,6 +373,101 @@
           </div>
         </div>
 
+        <!-- 3. MediBill Pro -->
+        <div class="project-tree-item card-custom">
+          <div class="project-tree-header">
+            <h3 class="project-tree-title"><span class="project-num">3.</span> MediBill Pro</h3>
+            <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal">
+              Watch Demo <i class="fas fa-play ms-1"></i>
+            </button>
+          </div>
+
+          <div class="project-tree-branches">
+            <!-- Branch 1: Tech Stack -->
+            <div class="project-branch-node">
+              <h5 class="branch-heading">Tech Stack :</h5>
+              <div class="branch-content tech-tags-wrap">
+                <span class="tech-badge">Electron.js</span>
+                <span class="tech-badge">React.js</span>
+                <span class="tech-badge">TypeScript / JS</span>
+                <span class="tech-badge">Node.js &amp; Express</span>
+                <span class="tech-badge">SQLite</span>
+                <span class="tech-badge">HTML5 &amp; CSS3</span>
+              </div>
+            </div>
+
+            <!-- Branch 2: Project Details -->
+            <div class="project-branch-node">
+              <h5 class="branch-heading">Project Details :</h5>
+              <div class="branch-content">
+                <p class="mb-0">High-performance offline desktop Pharmacy Management &amp; Billing System built with Electron.js shell running a React UI and sandboxed Node/Express backend.</p>
+              </div>
+            </div>
+
+            <!-- Branch 3: Key Functions -->
+            <div class="project-branch-node">
+              <h5 class="branch-heading">Key Functions :</h5>
+              <div class="branch-content">
+                <ul class="branch-list">
+                  <li><strong>Fast Billing:</strong> Hotkey-driven quick search, automatic CGST/SGST calculations, and printable invoices.</li>
+                  <li><strong>Stock &amp; Expiry Tracking:</strong> Track batch numbers, expiry alerts, rack locations, and CSV imports.</li>
+                  <li><strong>Low Stock Alerts:</strong> Real-time dashboard warning notifications for depleting medicines.</li>
+                  <li><strong>Credit Ledger:</strong> Log customer dues and complete payment history.</li>
+                  <li><strong>Offline Security:</strong> Secure local JWT-authenticated APIs &amp; offline security question recovery.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. AuraType -->
+        <div class="project-tree-item card-custom">
+          <div class="project-tree-header">
+            <h3 class="project-tree-title"><span class="project-num">4.</span> AuraType Typing Master</h3>
+            <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#auraTypeVideoModal">
+              Watch Demo <i class="fas fa-play ms-1"></i>
+            </button>
+          </div>
+
+          <div class="project-tree-branches">
+            <!-- Branch 1: Tech Stack -->
+            <div class="project-branch-node">
+              <h5 class="branch-heading">Tech Stack :</h5>
+              <div class="branch-content tech-tags-wrap">
+                <span class="tech-badge">Electron.js</span>
+                <span class="tech-badge">Node.js</span>
+                <span class="tech-badge">JavaScript (ES6+)</span>
+                <span class="tech-badge">HTML5 &amp; CSS3</span>
+                <span class="tech-badge">Electron-Builder</span>
+                <span class="tech-badge">LocalStorage</span>
+              </div>
+            </div>
+
+            <!-- Branch 2: Project Details -->
+            <div class="project-branch-node">
+              <h5 class="branch-heading">Project Details :</h5>
+              <div class="branch-content">
+                <p class="mb-0">Native Windows offline Desktop Typing Master application packaged as an <code>.exe</code> installer, supporting dynamic bilingual layouts (English &amp; Hindi).</p>
+              </div>
+            </div>
+
+            <!-- Branch 3: Key Functions -->
+            <div class="project-branch-node">
+              <h5 class="branch-heading">Key Functions :</h5>
+              <div class="branch-content">
+                <ul class="branch-list">
+                  <li><strong>Bilingual Guide:</strong> English (QWERTY) &amp; Hindi (Mangal Inscript) layouts with an interactive virtual keyboard.</li>
+                  <li><strong>Error-Lock Engine:</strong> Strict typing engine that halts cursor progress on typos to enforce 100% accuracy and finger placement.</li>
+                  <li><strong>Weakness Logger:</strong> Tracks mistyped words in LocalStorage to automatically generate custom practice drills.</li>
+                  <li><strong>Centered Scroll &amp; Lesson Engine:</strong> Keeps the active line centered in viewport with structured lesson navigation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        </div>
+        </div>
       </div>
 
     </div>
@@ -439,36 +479,43 @@
 
     <div class="container">
 
-      <h2 class="text-center mb-5">
-        Experience
-      </h2>
+      <div class="experience-book-runway">
+        <div class="experience-sticky-wrapper">
+          <h2 class="text-center mb-4">
+            Experience
+          </h2>
 
-      <div class="row">
+          <div class="experience-book-stage">
 
-        <div class="col-md-6 mb-4">
-          <div class="card card-custom p-4 h-100">
-            <h4>AI-Assisted Development (Antigravity)</h4>
-            <p class="mb-2 text-info fw-bold">AI-Powered Full-Stack Workflow</p>
-            <ul class="branch-list mb-0" style="color: var(--text);">
-              <li>Leveraged <strong>Antigravity AI</strong> to architect, debug, and accelerate the end-to-end development of all portfolio web and desktop applications.</li>
-              <li>Applied structured prompting, code review, and iterative testing to build advanced features such as automated WebP compression, real-time fleet availability, and interactive UIs.</li>
-              <li>Combined core engineering concepts with AI-driven productivity to rapidly turn ideas into functional, production-ready projects.</li>
-            </ul>
+            <!-- Page 1: AI-Assisted Development -->
+            <div class="card card-custom p-4 exp-book-page exp-page-1">
+              <h4>AI-Assisted Development (Antigravity)</h4>
+              <p class="mb-2 text-info fw-bold">AI-Powered Full-Stack Workflow</p>
+              <ul class="branch-list mb-0" style="color: var(--text);">
+                <li>Leveraged <strong>Antigravity AI</strong> to architect, debug, and accelerate the end-to-end development of all portfolio web and desktop applications.</li>
+                <li>Applied structured prompting, code review, and iterative testing to build advanced features such as automated WebP compression, real-time fleet availability, and interactive UIs.</li>
+                <li>Combined core engineering concepts with AI-driven productivity to rapidly turn ideas into functional, production-ready projects.</li>
+              </ul>
+            </div>
+
+            <!-- Page 2: Web & Desktop App Development -->
+            <div class="card card-custom p-4 exp-book-page exp-page-2">
+              <h4>Web &amp; Desktop App Development</h4>
+              <p class="mb-2 text-info fw-bold">Personal Projects &amp; Practical Learning (Fresher)</p>
+              <ul class="branch-list mb-0" style="color: var(--text);">
+                <li>Built and deployed full-stack projects including <strong>Laddoo E-Commerce</strong>, <strong>Varanasi Tour &amp; Travel</strong>, <strong>MediBill Pro</strong>, and <strong>AuraType</strong>.</li>
+                <li>Implemented secure authentication (SMTP OTP, BCrypt, JWT), REST APIs, Chart.js analytics, and SQLite/MySQL databases.</li>
+                <li>Managed version control with Git/GitHub and static hosting on GitHub Pages.</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- iQOO-style Pill Scroll Progress Slider -->
+          <div class="exp-scroll-slider" aria-hidden="true">
+            <div class="exp-scroll-slider-thumb"></div>
           </div>
         </div>
-
-        <div class="col-md-6 mb-4">
-          <div class="card card-custom p-4 h-100">
-            <h4>Web &amp; Desktop App Development</h4>
-            <p class="mb-2 text-info fw-bold">Personal Projects &amp; Practical Learning (Fresher)</p>
-            <ul class="branch-list mb-0" style="color: var(--text);">
-              <li>Built and deployed full-stack projects including <strong>Laddoo E-Commerce</strong>, <strong>Varanasi Tour &amp; Travel</strong>, <strong>MediBill Pro</strong>, and <strong>AuraType</strong>.</li>
-              <li>Implemented secure authentication (SMTP OTP, BCrypt, JWT), REST APIs, Chart.js analytics, and SQLite/MySQL databases.</li>
-              <li>Managed version control with Git/GitHub and static hosting on GitHub Pages.</li>
-            </ul>
-          </div>
-        </div>
-
       </div>
 
     </div>
@@ -480,46 +527,66 @@
 
     <div class="container">
 
-      <h2 class="text-center mb-5">
-        Certificates
-      </h2>
+      <div class="cert-scroll-runway">
+        <div class="cert-sticky-wrapper">
+          <h2 class="text-center mb-4">
+            Certificates
+          </h2>
 
-      <div class="row">
+          <!-- 3D Coverflow Stage (iQOO 15R Style) -->
+          <div class="cert-coverflow-stage">
 
-        <div class="col-md-6 col-lg-3 mb-4">
-          <div class="card card-custom p-4 h-100 d-flex flex-column">
-            <h5><i class="fas fa-award me-2"></i>OCI 2025 Certified AI Foundations Associate</h5>
-            <p class="mb-1 text-info fw-bold" style="font-size: 14px;">Oracle University</p>
-            <p class="mb-3 small" style="color: var(--text);">Covers core AI, Machine Learning, Deep Learning, and Generative AI fundamentals on Oracle Cloud Infrastructure.</p>
-            <div class="mt-auto d-flex flex-wrap gap-2">
-              <button type="button" class="btn-project-action" style="padding: 6px 14px; font-size: 13px;" data-bs-toggle="modal" data-bs-target="#ociCertModal">
-                View Certificate <i class="fas fa-eye ms-1"></i>
-              </button>
+            <!-- Card 0: OCI AI Foundations -->
+            <div class="cert-coverflow-card card card-custom p-4 d-flex flex-column" data-cert-index="0">
+              <h5><i class="fas fa-award me-2"></i>OCI 2025 Certified AI Foundations Associate</h5>
+              <p class="mb-2 text-info fw-bold" style="font-size: 14px;">Oracle University</p>
+              <p class="mb-3 small" style="color: var(--text);">Covers core AI, Machine Learning, Deep Learning, and Generative AI fundamentals on Oracle Cloud Infrastructure.</p>
+              <div class="mt-auto d-flex flex-wrap gap-2">
+                <button type="button" class="btn-project-action" style="padding: 6px 16px; font-size: 13px;" data-bs-toggle="modal" data-bs-target="#ociCertModal">
+                  View Certificate <i class="fas fa-eye ms-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 1: Web Development -->
+            <div class="cert-coverflow-card card card-custom p-4 d-flex flex-column" data-cert-index="1">
+              <h5><i class="fas fa-code me-2"></i>Web Development</h5>
+              <p class="mb-2 text-info fw-bold" style="font-size: 14px;">Frontend &amp; Responsive Design</p>
+              <p class="mb-3 small" style="color: var(--text);">Certificate showcase slot — ready to link verified web development credentials.</p>
+            </div>
+
+            <!-- Card 2: PHP & MySQL -->
+            <div class="cert-coverflow-card card card-custom p-4 d-flex flex-column" data-cert-index="2">
+              <h5><i class="fas fa-database me-2"></i>PHP &amp; MySQL</h5>
+              <p class="mb-2 text-info fw-bold" style="font-size: 14px;">Backend &amp; Database Engineering</p>
+              <p class="mb-3 small" style="color: var(--text);">Certificate showcase slot — ready to link verified PHP and relational database credentials.</p>
+            </div>
+
+            <!-- Card 3: JavaScript -->
+            <div class="cert-coverflow-card card card-custom p-4 d-flex flex-column" data-cert-index="3">
+              <h5><i class="fab fa-js-square me-2"></i>JavaScript</h5>
+              <p class="mb-2 text-info fw-bold" style="font-size: 14px;">Modern ES6+ &amp; DOM Scripting</p>
+              <p class="mb-3 small" style="color: var(--text);">Certificate showcase slot — ready to link verified JavaScript programming credentials.</p>
+            </div>
+
+          </div>
+
+          <!-- Centered Sliding Certificate Selector Labels (like 23mm 35mm 50mm) -->
+          <div class="cert-dial-labels-viewport">
+            <div class="cert-dial-labels" id="certDialLabels">
+              <button type="button" class="cert-dial-btn active" data-cert-target="0">OCI AI Foundations</button>
+              <button type="button" class="cert-dial-btn" data-cert-target="1">Web Development</button>
+              <button type="button" class="cert-dial-btn" data-cert-target="2">PHP &amp; MySQL</button>
+              <button type="button" class="cert-dial-btn" data-cert-target="3">JavaScript</button>
             </div>
           </div>
-        </div>
 
-        <div class="col-md-6 col-lg-3 mb-4">
-          <div class="card card-custom p-4 h-100">
-            <h5>Web Development</h5>
-            <p>Add Certificate</p>
+          <!-- Camera-Dial Ruler Scale -->
+          <div class="cert-dial-ruler" aria-hidden="true">
+            <div class="cert-dial-needle"></div>
+            <div class="cert-dial-ticks" id="certDialTicks"></div>
           </div>
         </div>
-
-        <div class="col-md-6 col-lg-3 mb-4">
-          <div class="card card-custom p-4 h-100">
-            <h5>PHP &amp; MySQL</h5>
-            <p>Add Certificate</p>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3 mb-4">
-          <div class="card card-custom p-4 h-100">
-            <h5>JavaScript</h5>
-            <p>Add Certificate</p>
-          </div>
-        </div>
-
       </div>
 
     </div>
