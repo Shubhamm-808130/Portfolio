@@ -782,4 +782,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     statsObserver.observe(statsSection);
   }
+
+  // Floating Scroll-to-Top Button
+  const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+  if (scrollToTopBtn) {
+    let topBtnRaf = false;
+    const toggleScrollTopBtn = () => {
+      topBtnRaf = false;
+      scrollToTopBtn.classList.toggle('is-visible', window.scrollY > 300);
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!topBtnRaf) {
+        topBtnRaf = true;
+        requestAnimationFrame(toggleScrollTopBtn);
+      }
+    }, { passive: true });
+
+    scrollToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    toggleScrollTopBtn();
+  }
 });
