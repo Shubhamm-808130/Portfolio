@@ -886,6 +886,20 @@ EXPERIENCE BOOK PAGE-FLIP SCROLL ANIMATION
   backface-visibility: hidden;
   will-change: transform, opacity;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.exp-book-page::-webkit-scrollbar,
+.project-tree-item::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 576px) {
+  .exp-book-page {
+    padding: 20px !important;
+    font-size: 13.5px;
+  }
 }
 
 /* iQOO-style Bottom Pill Progress Slider */

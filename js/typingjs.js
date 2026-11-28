@@ -553,13 +553,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const easeInOut = (t) => t * t * (3 - 2 * t);
 
     const syncExpHeight = () => {
+      expPage1.style.bottom = 'auto';
+      expPage2.style.bottom = 'auto';
       expPage1.style.height = 'auto';
       expPage2.style.height = 'auto';
-      const maxH = Math.max(expPage1.scrollHeight, expPage2.scrollHeight);
+      const maxH = Math.max(expPage1.offsetHeight, expPage2.offsetHeight);
+      expPage1.style.bottom = '';
+      expPage2.style.bottom = '';
       expPage1.style.height = '100%';
       expPage2.style.height = '100%';
       if (maxH > 0) {
-        expStage.style.height = `${Math.min(maxH, window.innerHeight - 180)}px`;
+        expStage.style.height = `${Math.min(maxH, window.innerHeight - 135)}px`;
       }
     };
 
