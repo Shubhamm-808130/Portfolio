@@ -805,4 +805,90 @@ document.addEventListener('DOMContentLoaded', () => {
 
     toggleScrollTopBtn();
   }
+
+  // Education Showcase Auto-Playing & Interactive Sliding Pill Tabs
+  const eduSection = document.getElementById('education');
+  const eduSlides = document.querySelectorAll('.edu-slide');
+  const eduTabBtns = document.querySelectorAll('.edu-tab-btn');
+  const eduTabIndicator = document.getElementById('eduTabIndicator');
+  const eduShowcase = document.querySelector('.edu-showcase-wrapper');
+
+  if (eduSlides.length > 0 && eduTabBtns.length > 0 && eduTabIndicator) {
+    let activeEduIndex = 0;
+    let eduAutoTimer = null;
+    let isEduVisible = false;
+
+    const syncEduIndicator = (btn) => {
+      if (!btn) return;
+      eduTabIndicator.style.width = `${btn.offsetWidth}px`;
+      eduTabIndicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+    };
+
+    const setEduSlide = (index) => {
+      activeEduIndex = ((index % eduSlides.length) + eduSlides.length) % eduSlides.length;
+
+      eduSlides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === activeEduIndex);
+      });
+
+      eduTabBtns.forEach((btn, idx) => {
+        const isActive = idx === activeEduIndex;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) syncEduIndicator(btn);
+      });
+    };
+
+    const startEduAutoPlay = () => {
+      stopEduAutoPlay();
+      if (!isEduVisible) return;
+      eduAutoTimer = setInterval(() => {
+        setEduSlide(activeEduIndex + 1);
+      }, 3200);
+    };
+
+    const stopEduAutoPlay = () => {
+      if (eduAutoTimer) {
+        clearInterval(eduAutoTimer);
+        eduAutoTimer = null;
+      }
+    };
+
+    eduTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = parseInt(btn.getAttribute('data-edu-target'), 10);
+        if (!isNaN(target)) {
+          setEduSlide(target);
+          startEduAutoPlay();
+        }
+      });
+    });
+
+    if (eduShowcase) {
+      eduShowcase.addEventListener('mouseenter', stopEduAutoPlay);
+      eduShowcase.addEventListener('mouseleave', startEduAutoPlay);
+    }
+
+    if (eduSection) {
+      const eduObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isEduVisible = entry.isIntersecting;
+          if (isEduVisible) {
+            syncEduIndicator(eduTabBtns[activeEduIndex]);
+            startEduAutoPlay();
+          } else {
+            stopEduAutoPlay();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      eduObserver.observe(eduSection);
+    }
+
+    window.addEventListener('resize', () => {
+      syncEduIndicator(eduTabBtns[activeEduIndex]);
+    }, { passive: true });
+
+    setEduSlide(0);
+  }
 });

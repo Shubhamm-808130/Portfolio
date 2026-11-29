@@ -603,32 +603,64 @@
         Education
       </h2>
 
-      <div class="row">
+      <div class="edu-showcase-wrapper">
 
-        <div class="col-md-6 mb-4">
+        <!-- Main Showcase Card Stage -->
+        <div class="edu-card-stage card card-custom">
 
-          <div class="card card-custom p-4 h-100">
+          <!-- Slide 0: MCA -->
+          <div class="edu-slide active" data-edu-index="0">
+            <span class="edu-badge"><i class="fas fa-graduation-cap me-2"></i>Post Graduation (2024 – 2026)</span>
+            <h3>MCA</h3>
+            <p class="edu-institute">Institute of Computer Science and Technology (ICST), Shepa, Varanasi</p>
+            <p class="edu-sub">Master of Computer Applications</p>
+            <div class="edu-meta">
+              <span class="edu-score"><strong>Grade:</strong> 7.89 CGPA</span>
+            </div>
+          </div>
 
+          <!-- Slide 1: BCA -->
+          <div class="edu-slide" data-edu-index="1">
+            <span class="edu-badge"><i class="fas fa-laptop-code me-2"></i>Graduation (2021 – 2024)</span>
             <h3>BCA</h3>
-            <p class="mb-1 text-info fw-bold">School of Management Sciences (SMS), Varanasi</p>
-            <p class="mb-1 text-muted">Bachelor of Computer Applications (2021 - 2024)</p>
-            <p class="mb-0"><strong>Grade:</strong> 7.16 CGPA</p>
+            <p class="edu-institute">School of Management Sciences (SMS), Varanasi</p>
+            <p class="edu-sub">Bachelor of Computer Applications</p>
+            <div class="edu-meta">
+              <span class="edu-score"><strong>Grade:</strong> 7.16 CGPA</span>
+            </div>
+          </div>
 
+          <!-- Slide 2: Intermediate -->
+          <div class="edu-slide" data-edu-index="2">
+            <span class="edu-badge"><i class="fas fa-school me-2"></i>12th Standard</span>
+            <h3>Intermediate</h3>
+            <p class="edu-institute">BNS English School, Varanasi</p>
+            <p class="edu-sub"><strong>Sub:</strong> PCM</p>
+            <div class="edu-meta">
+              <span class="edu-score"><strong>Percentage:</strong> 60%</span>
+            </div>
+          </div>
+
+          <!-- Slide 3: Highschool -->
+          <div class="edu-slide" data-edu-index="3">
+            <span class="edu-badge"><i class="fas fa-book-open me-2"></i>10th Standard</span>
+            <h3>Highschool</h3>
+            <p class="edu-institute">St. JPS Public School, Varanasi</p>
+            <p class="edu-sub">Secondary School Education</p>
+            <div class="edu-meta">
+              <span class="edu-score"><strong>Grade:</strong> 9 CGPA</span>
+            </div>
           </div>
 
         </div>
 
-        <div class="col-md-6 mb-4">
-
-          <div class="card card-custom p-4 h-100">
-
-            <h3>MCA</h3>
-            <p class="mb-1 text-info fw-bold">Institute of Computer Science and Technology (ICST), Shepa, Varanasi</p>
-            <p class="mb-1 text-muted">Master of Computer Applications (2024 - 2026)</p>
-            <p class="mb-0"><strong>Grade:</strong> 7.89 CGPA</p>
-
-          </div>
-
+        <!-- Bottom Pill-Tab Bar with Sliding Active Highlight -->
+        <div class="edu-tabs-bar" id="eduTabsBar" role="tablist" aria-label="Education Qualifications">
+          <div class="edu-tab-indicator" id="eduTabIndicator"></div>
+          <button type="button" class="edu-tab-btn active" data-edu-target="0" role="tab" aria-selected="true">MCA</button>
+          <button type="button" class="edu-tab-btn" data-edu-target="1" role="tab" aria-selected="false">BCA</button>
+          <button type="button" class="edu-tab-btn" data-edu-target="2" role="tab" aria-selected="false">Intermediate</button>
+          <button type="button" class="edu-tab-btn" data-edu-target="3" role="tab" aria-selected="false">Highschool</button>
         </div>
 
       </div>
