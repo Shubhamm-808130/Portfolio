@@ -10,7 +10,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
-
+  <link rel="stylesheet" href="css/responsive.css">
 
 </head>
 
@@ -85,48 +85,182 @@
     </a>
   </aside>
 
-  <!-- HERO -->
+  <!-- HERO THEATER CURTAIN RUNWAY -->
+  <div class="hero-theater-runway" id="heroTheaterRunway">
+    <div class="hero-theater-stage">
 
-  <section class="hero">
-    <div class="container">
+      <!-- BEHIND LAYER (Revealed when Hero Curtain lifts — Hanging Ropes Tech Showcase) -->
+      <section class="hero-behind-section" id="heroBehindSection" aria-label="Core Tech Stack & Highlights">
 
-      <div class="row align-items-center">
+        <!-- Progressive Real Spider-Web Background (Forms as skills match, max 50% visibility) -->
+        <svg class="behind-spiderweb" id="behindSpiderweb" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="rgba(186, 230, 253, 0.65)" stroke-width="1.2" fill="none" stroke-linecap="round">
+            <!-- 12 Radial Spokes -->
+            <line class="bg-web-spoke" x1="600" y1="350" x2="600" y2="-60" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="860" y2="-50" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="1120" y2="50" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="1280" y2="350" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="1120" y2="650" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="860" y2="750" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="600" y2="760" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="340" y2="750" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="80" y2="650" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="-80" y2="350" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="80" y2="50" />
+            <line class="bg-web-spoke" x1="600" y1="350" x2="340" y2="-50" />
+            <!-- 5 Concentric Scalloped Web Rings (Inner to Outer) -->
+            <path class="bg-web-ring" d="M600,295 Q622,304 636,298 Q647,316 662,315 Q654,335 668,350 Q654,365 662,385 Q647,384 636,402 Q622,396 600,405 Q578,396 564,402 Q553,384 538,385 Q546,365 532,350 Q546,335 538,315 Q553,316 564,298 Q578,304 600,295 Z" />
+            <path class="bg-web-ring" d="M600,235 Q642,252 672,240 Q692,276 726,278 Q710,318 738,350 Q710,382 726,422 Q692,424 672,460 Q642,448 600,465 Q558,448 528,460 Q508,424 474,422 Q490,382 462,350 Q490,318 474,278 Q508,276 528,240 Q558,252 600,235 Z" />
+            <path class="bg-web-ring" d="M600,170 Q665,196 715,178 Q744,234 796,238 Q772,298 815,350 Q772,402 796,462 Q744,466 715,522 Q665,504 600,530 Q535,504 485,522 Q456,466 404,462 Q428,402 385,350 Q428,298 404,238 Q456,234 485,178 Q535,196 600,170 Z" />
+            <path class="bg-web-ring" d="M600,98 Q688,134 762,110 Q802,188 874,194 Q840,278 900,350 Q840,422 874,506 Q802,512 762,590 Q688,566 600,602 Q512,566 438,590 Q398,512 326,506 Q360,422 300,350 Q360,278 326,194 Q398,188 438,110 Q512,134 600,98 Z" />
+            <path class="bg-web-ring" d="M600,20 Q714,68 814,36 Q864,136 960,144 Q916,256 994,350 Q916,444 960,556 Q864,564 814,664 Q714,632 600,680 Q486,632 386,664 Q336,564 240,556 Q284,444 206,350 Q284,256 240,144 Q336,136 386,36 Q486,68 600,20 Z" />
+          </g>
+        </svg>
 
-        <div class="col-lg-6">
+        <!-- Live Spider-Web Drag & Connection Canvas -->
+        <svg class="web-game-canvas" id="webGameCanvas" aria-hidden="true"></svg>
 
-          <h1 class="display-3 fw-bold">
-            Shubham Kumar
-          </h1>
+        <!-- TOP: FRONTEND boxes hanging down by ropes -->
+        <div class="behind-rope-top">
+          <div class="rope-items-top">
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">HTML5</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">CSS3</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">Bootstrap 5</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">JS (ES6+)</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">TypeScript</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">React.js</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">EJS</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">Electron.js</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">Chart.js</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">Cropper.js</div></div>
+          </div>
+        </div>
 
-          <h3 class="text-info" id="typewriter"></h3>
+        <!-- MIDDLE: LEFT APIS ROPES + CENTER PROMPT -->
+        <div class="behind-middle-stage">
+          <div class="behind-rope-left">
+            <div class="rope-items-left">
+              <div class="rope-node-h" data-rope-dir="left"><span class="rope-string-h"></span><div class="rope-box">SMTP API</div></div>
+              <div class="rope-node-h" data-rope-dir="left"><span class="rope-string-h"></span><div class="rope-box">Google Maps</div></div>
+              <div class="rope-node-h" data-rope-dir="left"><span class="rope-string-h"></span><div class="rope-box">GPS API</div></div>
+              <div class="rope-node-h" data-rope-dir="left"><span class="rope-string-h"></span><div class="rope-box">India Post API</div></div>
+              <div class="rope-node-h" data-rope-dir="left"><span class="rope-string-h"></span><div class="rope-box">JWT API</div></div>
+              <div class="rope-node-h" data-rope-dir="left"><span class="rope-string-h"></span><div class="rope-box">GeoIP-Lite</div></div>
+              <div class="rope-node-h" data-rope-dir="left"><span class="rope-string-h"></span><div class="rope-box">WhatsApp API</div></div>
+              <div class="rope-node-h" data-rope-dir="left"><span class="rope-string-h"></span><div class="rope-box">LocalStorage</div></div>
+            </div>
+          </div>
 
-          <p class="mt-4">
-            AI-Assisted Full-Stack Developer specializing in PHP, Node.js,
-            MySQL, and JavaScript. I combine core engineering with Antigravity AI
-            to build fast, responsive web and desktop applications.
-          </p>
+          <div class="behind-center-content">
+            <div class="behind-intro-row" id="webGameIntro">
+              <div class="behind-game-note-wrap">
+                <span class="glow-pulse-dot" aria-hidden="true"></span>
+                <p class="behind-skill-note mb-0">
+                  From here, you choose such skills, from which the existing project is made, after that you can see the project.
+                </p>
+              </div>
+              <button type="button" class="web-game-start-btn" id="webGameStartBtn">
+                <i class="fas fa-play me-2"></i> Start Game
+              </button>
+            </div>
 
-          <a href="#projects" class="btn btn-custom me-2">
-            View Projects
-          </a>
+            <!-- Spider-Web Project Matcher Hub -->
+            <div class="web-game-stage-wrap" id="webGameStageWrap" hidden>
+              <div class="web-game-hub" id="webGameHub" role="region" aria-label="Skill Web Matcher">
+                <div class="web-game-hub-header">
+                  <span class="web-game-badge" id="webGameBadge">WEB HUB</span>
+                  <button type="button" class="web-game-reset-btn" id="webGameResetBtn" hidden>
+                    <i class="fas fa-rotate-left me-1"></i> Reset
+                  </button>
+                </div>
+                <h4 class="web-game-status" id="webGameStatus">Pull &amp; Connect Skills Here</h4>
+                <p class="web-game-substatus mb-0" id="webGameSubStatus">
+                  Drag any hanging skill box to weave a spider web into this hub.
+                </p>
+                <div class="web-game-chips" id="webGameChips"></div>
+              </div>
 
-          <a href="resume/shubham new resume.pdf" class="btn btn-outline-light">
-            Download Resume
-          </a>
+              <div class="web-game-oops" id="webGameOops" hidden>OOPS!</div>
+
+              <button type="button" class="web-game-action-note" id="webGameActionNote" hidden>
+                Now, you can click to view the project <i class="fas fa-arrow-down ms-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM: BACKEND & DATABASE boxes standing on ropes -->
+        <div class="behind-rope-bottom">
+          <div class="rope-items-bottom">
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">PHP (OOP)</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">MySQL</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Node.js</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Express.js</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">SQLite</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">PHPMailer</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Sharp</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Multer</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">BCrypt</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Helmet</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Electron-Builder</div><span class="rope-string-v"></span></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- FRONT LAYER (HERO CURTAIN — Lifts up like a theater curtain) -->
+      <section class="hero hero-curtain" id="heroCurtain">
+        <svg class="hero-spiderweb" id="heroSpiderweb" aria-hidden="true"></svg>
+        <div class="container">
+
+          <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+              <h1 class="display-3 fw-bold">
+                Shubham Kumar
+              </h1>
+
+              <h3 class="text-info" id="typewriter"></h3>
+
+              <p class="mt-4">
+                AI-Assisted Full-Stack Developer specializing in PHP, Node.js,
+                MySQL, and JavaScript. I combine core engineering with Antigravity AI
+                to build fast, responsive web and desktop applications.
+              </p>
+
+              <a href="#projects" class="btn btn-custom me-2">
+                View Projects
+              </a>
+
+              <a href="resume/shubham new resume.pdf" class="btn btn-outline-light">
+                Download Resume
+              </a>
+
+            </div>
+
+            <div class="col-lg-6 text-center">
+
+              <img src="assets/profile.jpeg" class="profile-img" id="heroProfileImg" alt="Shubham Kumar" draggable="false">
+
+            </div>
+
+          </div>
 
         </div>
 
-        <div class="col-lg-6 text-center">
-
-          <img src="assets/profile.jpeg" class="profile-img">
-
-        </div>
-
-      </div>
+        <!-- Automatic Swipe-Up / Curtain Lift Cue -->
+        <button type="button" class="curtain-reveal-cue" id="curtainRevealCue" aria-label="Swipe up to reveal hidden stack">
+          <span class="curtain-cue-arrows" aria-hidden="true">
+            <i class="fas fa-chevron-up"></i>
+            <i class="fas fa-chevron-up"></i>
+          </span>
+          <span class="curtain-cue-text">Swipe Up</span>
+        </button>
+      </section>
 
     </div>
-
-  </section>
+  </div>
 
   <!-- ABOUT -->
 

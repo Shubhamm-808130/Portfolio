@@ -402,8 +402,12 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.height = prevHeight;
       });
       if (maxCardHeight > 0) {
-        if (window.innerWidth <= 768) {
-          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 170)}px`;
+        if (window.innerWidth <= 576) {
+          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 140)}px`;
+        } else if (window.innerWidth <= 768) {
+          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 155)}px`;
+        } else if (window.innerWidth <= 1024) {
+          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 160)}px`;
         } else {
           projectStage.style.height = `${maxCardHeight}px`;
         }
@@ -563,7 +567,13 @@ document.addEventListener('DOMContentLoaded', () => {
       expPage1.style.height = '100%';
       expPage2.style.height = '100%';
       if (maxH > 0) {
-        expStage.style.height = `${Math.min(maxH, window.innerHeight - 135)}px`;
+        if (window.innerWidth <= 576) {
+          expStage.style.height = `${Math.min(maxH, window.innerHeight - 120)}px`;
+        } else if (window.innerWidth <= 1024) {
+          expStage.style.height = `${Math.min(maxH, window.innerHeight - 130)}px`;
+        } else {
+          expStage.style.height = `${Math.min(maxH, window.innerHeight - 135)}px`;
+        }
       }
     };
 
@@ -890,5 +900,1051 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     setEduSlide(0);
+  }
+
+  // Hero Theater Curtain Reveal + Automatic Swipe-Up Cue
+  const heroRunway = document.getElementById('heroTheaterRunway');
+  const heroCurtain = document.getElementById('heroCurtain');
+  const heroBehind = document.getElementById('heroBehindSection');
+  const curtainCue = document.getElementById('curtainRevealCue');
+
+  if (heroRunway && heroCurtain && heroBehind) {
+    let curtainRafPending = false;
+    let resetGameToIntro = null;
+
+    const getCurtainMaxScroll = () => Math.max(1, heroRunway.offsetHeight - window.innerHeight);
+
+    const updateHeroCurtain = () => {
+      curtainRafPending = false;
+      const maxScroll = getCurtainMaxScroll();
+      const scrolled = Math.min(maxScroll, Math.max(0, -heroRunway.getBoundingClientRect().top));
+      const rawProgress = scrolled / maxScroll;
+
+      // Curtain lifts smoothly across the first 70% of runway, then dwells on behind section for remaining 30%
+      const liftT = Math.min(1, rawProgress / 0.7);
+      const easedLift = liftT * liftT * (3 - 2 * liftT);
+
+      heroCurtain.style.transform = `translateY(${(-easedLift * 100).toFixed(2)}%)`;
+      heroCurtain.style.pointerEvents = easedLift > 0.85 ? 'none' : 'auto';
+
+      // Subtle scale & brightness reveal on the behind section
+      const behindScale = 0.94 + easedLift * 0.06;
+      const behindOpacity = 0.35 + easedLift * 0.65;
+      heroBehind.style.transform = `scale(${behindScale.toFixed(3)})`;
+      heroBehind.style.opacity = behindOpacity.toFixed(3);
+
+      // Hide swipe cue immediately once user scrolls
+      if (scrolled > 30 && curtainCue) {
+        curtainCue.classList.remove('is-visible');
+      }
+
+      // Auto-reset game back to Start button when scrolling back up to main Hero section
+      if (easedLift < 0.08 && resetGameToIntro) {
+        resetGameToIntro();
+      }
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!curtainRafPending) {
+        curtainRafPending = true;
+        requestAnimationFrame(updateHeroCurtain);
+      }
+    }, { passive: true });
+
+    // Show swipe-up cue at 3 seconds for 5 seconds only, then auto-hide
+    setTimeout(() => {
+      if (window.scrollY < 30) {
+        if (curtainCue) curtainCue.classList.add('is-visible');
+        heroCurtain.classList.add('curtain-peek');
+        heroCurtain.addEventListener('animationend', () => {
+          heroCurtain.classList.remove('curtain-peek');
+        }, { once: true });
+
+        setTimeout(() => {
+          if (curtainCue) curtainCue.classList.remove('is-visible');
+        }, 5000);
+      }
+    }, 3000);
+
+    // Loose Rope Pendulum Physics on Behind Section Boxes
+    const ropeNodes = heroBehind.querySelectorAll('[data-rope-dir]');
+    if (ropeNodes.length > 0) {
+      const ropeStates = Array.from(ropeNodes).map((node) => ({
+        node,
+        group: node.dataset.ropeDir,
+        angle: 0,
+        velocity: 0
+      }));
+      let ropeRafId = null;
+
+      const stepRopePhysics = () => {
+        let anyMoving = false;
+        ropeStates.forEach((state) => {
+          if (Math.abs(state.angle) > 0.02 || Math.abs(state.velocity) > 0.02) {
+            const springForce = -0.065 * state.angle;
+            state.velocity = (state.velocity + springForce) * 0.92;
+            state.angle += state.velocity;
+            state.node.style.transform = `rotate(${state.angle.toFixed(2)}deg)`;
+            anyMoving = true;
+          } else if (state.angle !== 0 || state.velocity !== 0) {
+            state.angle = 0;
+            state.velocity = 0;
+            state.node.style.transform = '';
+          }
+        });
+        ropeRafId = anyMoving ? requestAnimationFrame(stepRopePhysics) : null;
+      };
+
+      const kickRope = (index, strength = 4.2) => {
+        const state = ropeStates[index];
+        if (!state) return;
+        const dir = Math.random() < 0.5 ? -1 : 1;
+        state.velocity += dir * (strength + Math.random() * 1.8);
+        if (!ropeRafId) ropeRafId = requestAnimationFrame(stepRopePhysics);
+      };
+
+      ropeStates.forEach((state, idx) => {
+        const box = state.node.querySelector('.rope-box');
+        if (box) {
+          box.addEventListener('mouseenter', () => kickRope(idx, 3.8));
+          box.addEventListener('click', () => kickRope(idx, 5.2));
+          box.addEventListener('touchstart', () => kickRope(idx, 4.5), { passive: true });
+        }
+      });
+    }
+
+    // Spider-Web Skill Matcher Game (Option A: Smart Auto-Check)
+    const webCanvas = document.getElementById('webGameCanvas');
+    const bgSpiderweb = document.getElementById('behindSpiderweb');
+    const webIntro = document.getElementById('webGameIntro');
+    const webStartBtn = document.getElementById('webGameStartBtn');
+    const webStageWrap = document.getElementById('webGameStageWrap');
+    const webHub = document.getElementById('webGameHub');
+    const webOops = document.getElementById('webGameOops');
+    const webBadge = document.getElementById('webGameBadge');
+    const webStatus = document.getElementById('webGameStatus');
+    const webSubStatus = document.getElementById('webGameSubStatus');
+    const webChips = document.getElementById('webGameChips');
+    const webResetBtn = document.getElementById('webGameResetBtn');
+    const webActionNote = document.getElementById('webGameActionNote');
+
+    if (webCanvas && webHub && webStatus && webSubStatus && webChips) {
+      const WEB_PROJECTS = [
+        {
+          num: 1,
+          index: 0,
+          title: 'Laddoo E-Commerce Website',
+          skills: ['PHP (OOP)', 'MySQL', 'JS (ES6+)', 'Bootstrap 5', 'HTML5', 'CSS3', 'PHPMailer', 'Chart.js', 'Cropper.js']
+        },
+        {
+          num: 2,
+          index: 1,
+          title: 'Varanasi Tour & Travel Website',
+          skills: ['Node.js', 'Express.js', 'EJS', 'SQLite', 'JS (ES6+)', 'Bootstrap 5', 'HTML5', 'CSS3', 'Sharp', 'Multer', 'Chart.js', 'GeoIP-Lite', 'BCrypt', 'Helmet']
+        },
+        {
+          num: 3,
+          index: 2,
+          title: 'MediBill Pro',
+          skills: ['Electron.js', 'React.js', 'TypeScript', 'Node.js', 'Express.js', 'SQLite', 'HTML5', 'CSS3']
+        },
+        {
+          num: 4,
+          index: 3,
+          title: 'AuraType Typing Master',
+          skills: ['Electron.js', 'Node.js', 'JS (ES6+)', 'HTML5', 'CSS3', 'Electron-Builder', 'LocalStorage']
+        }
+      ];
+
+      const skillBoxes = Array.from(heroBehind.querySelectorAll('.rope-box'));
+      const boxBySkill = new Map();
+      skillBoxes.forEach((box) => {
+        boxBySkill.set(box.textContent.trim(), box);
+      });
+
+      let gameStarted = false;
+      let connectedSkills = [];
+      let matchedProject = null;
+      let dragState = null;
+      let shootingStrands = [];
+      let shootRafId = null;
+
+      const bgSpokes = bgSpiderweb ? Array.from(bgSpiderweb.querySelectorAll('.bg-web-spoke')) : [];
+      const bgRings = bgSpiderweb ? Array.from(bgSpiderweb.querySelectorAll('.bg-web-ring')) : [];
+      [...bgSpokes, ...bgRings].forEach((el) => {
+        if (typeof el.getTotalLength === 'function') {
+          const len = el.getTotalLength();
+          el.dataset.webLen = len;
+          el.style.strokeDasharray = `${len}`;
+          el.style.strokeDashoffset = `${len}`;
+        }
+      });
+
+      const updateBackgroundSpiderWeb = (progress) => {
+        if (!bgSpiderweb) return;
+        const p = Math.max(0, Math.min(1, progress));
+        bgSpiderweb.style.opacity = (p * 0.15).toFixed(3);
+
+        const spokeP = Math.min(1, p / 0.45);
+        bgSpokes.forEach((spoke, idx) => {
+          const len = parseFloat(spoke.dataset.webLen) || 0;
+          const threshold = (idx / Math.max(1, bgSpokes.length)) * 0.4;
+          const local = Math.max(0, Math.min(1, (spokeP - threshold) / (1 - threshold)));
+          spoke.style.strokeDashoffset = `${(len * (1 - local)).toFixed(1)}`;
+        });
+
+        bgRings.forEach((ring, idx) => {
+          const len = parseFloat(ring.dataset.webLen) || 0;
+          const start = 0.18 + (idx / Math.max(1, bgRings.length)) * 0.55;
+          const local = Math.max(0, Math.min(1, (p - start) / (1 - start)));
+          ring.style.strokeDashoffset = `${(len * (1 - local)).toFixed(1)}`;
+        });
+      };
+
+      const createSvgEl = (tag, attrs) => {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        return el;
+      };
+
+      const getLocalPoint = (clientX, clientY) => {
+        const rect = heroBehind.getBoundingClientRect();
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      const getBoxCenter = (box) => {
+        const rect = box.getBoundingClientRect();
+        return getLocalPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      };
+
+      const getHubCenter = () => {
+        const rect = webHub.getBoundingClientRect();
+        return getLocalPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      };
+
+      const getRectEdgePoint = (el, towardPt) => {
+        const r = el.getBoundingClientRect();
+        const b = heroBehind.getBoundingClientRect();
+        const cx = r.left - b.left + r.width / 2;
+        const cy = r.top - b.top + r.height / 2;
+        const dx = towardPt.x - cx;
+        const dy = towardPt.y - cy;
+        if (dx === 0 && dy === 0) return { x: cx, y: cy };
+        const hw = r.width / 2;
+        const hh = r.height / 2;
+        const scaleX = dx !== 0 ? hw / Math.abs(dx) : Infinity;
+        const scaleY = dy !== 0 ? hh / Math.abs(dy) : Infinity;
+        const t = Math.min(scaleX, scaleY);
+        return { x: cx + dx * t, y: cy + dy * t };
+      };
+
+      const isPointerInHub = (clientX, clientY) => {
+        const rect = webHub.getBoundingClientRect();
+        const pad = 26;
+        return (
+          clientX >= rect.left - pad &&
+          clientX <= rect.right + pad &&
+          clientY >= rect.top - pad &&
+          clientY <= rect.bottom + pad
+        );
+      };
+
+      const drawWebStrand = (p1, p2, isLive) => {
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2;
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const sag = Math.min(28, Math.hypot(dx, dy) * 0.08);
+        const cx = mx;
+        const cy = my + sag;
+
+        const mainPath = createSvgEl('path', {
+          d: `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`,
+          class: isLive ? 'web-strand-live' : 'web-strand-locked'
+        });
+        webCanvas.appendChild(mainPath);
+
+        webCanvas.appendChild(createSvgEl('circle', {
+          cx: p1.x.toFixed(1),
+          cy: p1.y.toFixed(1),
+          r: isLive ? '4' : '3.2',
+          class: 'web-anchor-dot'
+        }));
+
+        webCanvas.appendChild(createSvgEl('circle', {
+          cx: p2.x.toFixed(1),
+          cy: p2.y.toFixed(1),
+          r: isLive ? '5' : '3.6',
+          class: 'web-anchor-dot'
+        }));
+      };
+
+      const renderWebStrands = () => {
+        webCanvas.innerHTML = '';
+        if (!gameStarted) return;
+        const hubCenter = getHubCenter();
+
+        connectedSkills.forEach((skill) => {
+          const box = boxBySkill.get(skill);
+          if (box) {
+            const boxCenter = getBoxCenter(box);
+            const startPt = getRectEdgePoint(box, hubCenter);
+            const endPt = getRectEdgePoint(webHub, boxCenter);
+            drawWebStrand(startPt, endPt, false);
+          }
+        });
+
+        if (dragState && dragState.active) {
+          const curPt = getLocalPoint(dragState.clientX, dragState.clientY);
+          const startPt = getRectEdgePoint(dragState.box, curPt);
+          drawWebStrand(startPt, curPt, true);
+        }
+
+        const now = performance.now();
+        shootingStrands.forEach((shot) => {
+          const boxCenter = getBoxCenter(shot.box);
+          const startPt = getRectEdgePoint(shot.box, hubCenter);
+          const endPt = getRectEdgePoint(webHub, boxCenter);
+          const rawT = Math.min(1, (now - shot.startTime) / shot.duration);
+          const easedT = 1 - Math.pow(1 - rawT, 3);
+          const curPt = {
+            x: startPt.x + (endPt.x - startPt.x) * easedT,
+            y: startPt.y + (endPt.y - startPt.y) * easedT
+          };
+          drawWebStrand(startPt, curPt, true);
+        });
+      };
+
+      const stepShootAnim = () => {
+        const now = performance.now();
+        let newlyConnected = false;
+        const remaining = [];
+
+        shootingStrands.forEach((shot) => {
+          if (now - shot.startTime >= shot.duration) {
+            if (!connectedSkills.includes(shot.skill)) {
+              connectedSkills.push(shot.skill);
+              newlyConnected = true;
+            }
+          } else {
+            remaining.push(shot);
+          }
+        });
+
+        shootingStrands = remaining;
+        if (newlyConnected) evaluateWebMatch();
+        renderWebStrands();
+
+        if (shootingStrands.length > 0) {
+          shootRafId = requestAnimationFrame(stepShootAnim);
+        } else {
+          shootRafId = null;
+        }
+      };
+
+      const shootSkillWeb = (box, skill) => {
+        if (!gameStarted || connectedSkills.includes(skill)) return;
+        if (shootingStrands.some((s) => s.skill === skill)) return;
+        shootingStrands.push({
+          box,
+          skill,
+          startTime: performance.now(),
+          duration: 240
+        });
+        if (!shootRafId) {
+          shootRafId = requestAnimationFrame(stepShootAnim);
+        }
+      };
+
+      const scrollToMatchedProject = () => {
+        if (!matchedProject) return;
+        const projectRunway = document.querySelector('.projects-scroll-runway');
+        const projectStickyWrapper = document.querySelector('.projects-sticky-wrapper');
+        const projectCards = document.querySelectorAll('.projects-sticky-stage .project-tree-item');
+
+        if (projectRunway && projectStickyWrapper && projectCards.length > 1) {
+          const transitions = projectCards.length - 1;
+          const stickyTop = 80;
+          const runwayDocTop = projectRunway.getBoundingClientRect().top + window.scrollY;
+          const maxScroll = Math.max(1, projectRunway.offsetHeight - projectStickyWrapper.offsetHeight);
+          const targetProgress = matchedProject.index === transitions ? 1 : matchedProject.index / transitions;
+          const targetScrollY = (runwayDocTop - stickyTop) + targetProgress * maxScroll + (matchedProject.index === 0 ? 4 : 0);
+          window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+        } else {
+          const projectsSection = document.getElementById('projects');
+          if (projectsSection) projectsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      const evaluateWebMatch = () => {
+        webHub.classList.remove('is-try-again', 'is-matched');
+        matchedProject = null;
+        if (webOops) webOops.hidden = true;
+        if (webActionNote) webActionNote.hidden = true;
+        if (webResetBtn) webResetBtn.hidden = connectedSkills.length === 0;
+
+        skillBoxes.forEach((box) => {
+          const name = box.textContent.trim();
+          box.classList.toggle('is-web-connected', connectedSkills.includes(name));
+        });
+
+        // Render connected skill chips
+        webChips.innerHTML = '';
+        connectedSkills.forEach((skill) => {
+          const chip = document.createElement('span');
+          chip.className = 'web-chip';
+          chip.textContent = skill;
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'web-chip-remove';
+          removeBtn.setAttribute('aria-label', `Remove ${skill}`);
+          removeBtn.innerHTML = '&times;';
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            connectedSkills = connectedSkills.filter((s) => s !== skill);
+            evaluateWebMatch();
+            renderWebStrands();
+          });
+
+          chip.appendChild(removeBtn);
+          webChips.appendChild(chip);
+        });
+
+        if (connectedSkills.length === 0) {
+          if (webBadge) webBadge.textContent = 'WEB HUB';
+          webStatus.textContent = 'Pull & Connect Skills Here';
+          webSubStatus.textContent = 'Drag any hanging skill box to weave a spider web into this hub.';
+          updateBackgroundSpiderWeb(0);
+          return;
+        }
+
+        const candidates = WEB_PROJECTS.filter((proj) =>
+          connectedSkills.every((skill) => proj.skills.includes(skill))
+        );
+
+        if (candidates.length === 0) {
+          void webHub.offsetWidth;
+          webHub.classList.add('is-try-again');
+          if (webBadge) webBadge.textContent = 'NO MATCH';
+          webStatus.textContent = 'Try Again';
+          webSubStatus.textContent = 'These connected skills do not belong to any single project together.';
+          updateBackgroundSpiderWeb(0);
+          if (webOops) {
+            webOops.hidden = false;
+            webOops.style.animation = 'none';
+            void webOops.offsetWidth;
+            webOops.style.animation = '';
+          }
+          return;
+        }
+
+        const exactMatch = candidates.find((proj) => proj.skills.length === connectedSkills.length);
+        if (exactMatch) {
+          matchedProject = exactMatch;
+          webHub.classList.add('is-matched');
+          if (webBadge) webBadge.textContent = `PROJECT ${exactMatch.num}`;
+          webStatus.textContent = `Project ${exactMatch.num}: ${exactMatch.title}`;
+          webSubStatus.textContent = `All ${exactMatch.skills.length} main skills matched!`;
+          if (webActionNote) webActionNote.hidden = false;
+          updateBackgroundSpiderWeb(1);
+          return;
+        }
+
+        const minTargetLen = Math.min(...candidates.map((proj) => proj.skills.length));
+        updateBackgroundSpiderWeb(Math.min(0.92, connectedSkills.length / Math.max(1, minTargetLen)));
+        if (webBadge) webBadge.textContent = `${connectedSkills.length} CONNECTED`;
+        webStatus.textContent = `${connectedSkills.length} Skill${connectedSkills.length > 1 ? 's' : ''} Woven`;
+        webSubStatus.textContent = `Keep pulling! ${candidates.length} project${candidates.length > 1 ? 's' : ''} still possible.`;
+      };
+
+      const resetWebGame = (e) => {
+        if (e) e.stopPropagation();
+        shootingStrands = [];
+        connectedSkills = [];
+        evaluateWebMatch();
+        renderWebStrands();
+      };
+
+      resetGameToIntro = () => {
+        if (!gameStarted && connectedSkills.length === 0) return;
+        gameStarted = false;
+        dragState = null;
+        shootingStrands = [];
+        connectedSkills = [];
+        if (webStageWrap) webStageWrap.hidden = true;
+        if (webIntro) webIntro.hidden = false;
+        evaluateWebMatch();
+        renderWebStrands();
+      };
+
+      if (webStartBtn) {
+        webStartBtn.addEventListener('click', () => {
+          gameStarted = true;
+          if (webIntro) webIntro.hidden = true;
+          if (webStageWrap) webStageWrap.hidden = false;
+          evaluateWebMatch();
+          renderWebStrands();
+        });
+      }
+
+      if (webResetBtn) {
+        webResetBtn.addEventListener('click', resetWebGame);
+      }
+
+      webHub.addEventListener('click', () => {
+        if (matchedProject) scrollToMatchedProject();
+      });
+
+      if (webActionNote) {
+        webActionNote.addEventListener('click', scrollToMatchedProject);
+      }
+
+      skillBoxes.forEach((box) => {
+        let lastTapTime = 0;
+
+        box.addEventListener('pointerdown', (e) => {
+          if (!gameStarted) return;
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          dragState = {
+            box,
+            skill: box.textContent.trim(),
+            pointerId: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            clientX: e.clientX,
+            clientY: e.clientY,
+            active: false
+          };
+          box.setPointerCapture(e.pointerId);
+        });
+
+        box.addEventListener('pointermove', (e) => {
+          if (!dragState || dragState.box !== box || dragState.pointerId !== e.pointerId) return;
+          dragState.clientX = e.clientX;
+          dragState.clientY = e.clientY;
+
+          if (!dragState.active && Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) > 6) {
+            dragState.active = true;
+            box.classList.add('is-web-dragging');
+          }
+
+          if (dragState.active) {
+            webHub.classList.toggle('is-drop-active', isPointerInHub(e.clientX, e.clientY));
+            renderWebStrands();
+          }
+        });
+
+        const endDrag = (e) => {
+          if (!dragState || dragState.box !== box || dragState.pointerId !== e.pointerId) return;
+          const wasActive = dragState.active;
+          const skill = dragState.skill;
+          const droppedInHub = wasActive && isPointerInHub(e.clientX, e.clientY);
+
+          box.classList.remove('is-web-dragging');
+          webHub.classList.remove('is-drop-active');
+          dragState = null;
+
+          if (droppedInHub && !connectedSkills.includes(skill)) {
+            connectedSkills.push(skill);
+            evaluateWebMatch();
+          } else if (!wasActive && e.type === 'pointerup') {
+            const now = performance.now();
+            if (now - lastTapTime < 340) {
+              lastTapTime = 0;
+              shootSkillWeb(box, skill);
+            } else {
+              lastTapTime = now;
+            }
+          }
+          renderWebStrands();
+        };
+
+        box.addEventListener('pointerup', endDrag);
+        box.addEventListener('pointercancel', endDrag);
+      });
+
+      window.addEventListener('resize', renderWebStrands, { passive: true });
+      evaluateWebMatch();
+    }
+
+    // Clicking/tapping or swiping up on the cue lifts the curtain smoothly
+    if (curtainCue) {
+      curtainCue.addEventListener('click', () => {
+        const targetScroll = getCurtainMaxScroll() * 0.72;
+        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      });
+    }
+
+    // Touch swipe-up gesture on Hero Curtain directly lifts the curtain
+    let heroTouchStartY = 0;
+    heroCurtain.addEventListener('touchstart', (e) => {
+      heroTouchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    heroCurtain.addEventListener('touchend', (e) => {
+      const dy = heroTouchStartY - e.changedTouches[0].clientY;
+      if (dy > 45 && window.scrollY < 40) {
+        const targetScroll = getCurtainMaxScroll() * 0.72;
+        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      }
+    }, { passive: true });
+
+    // Main Hero Section Spider-Web (10% opacity, forms on double-tap on profile photo, returns to native place 3s after move)
+    const heroSpiderweb = document.getElementById('heroSpiderweb');
+    const heroProfileImg = document.getElementById('heroProfileImg');
+    if (heroSpiderweb && heroProfileImg) {
+      const SPOKE_COUNT = 12;
+      const RING_FRACTIONS = [0.22, 0.40, 0.58, 0.76, 0.94];
+      let webAttached = false;
+      let webFormProgress = 0;
+      let webFormRaf = null;
+      let offsetX = 0;
+      let offsetY = 0;
+      let profileDrag = null;
+      let returnHomeTimer = null;
+      let returnHomeRaf = null;
+
+      const globalSectionSpiderweb = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      globalSectionSpiderweb.setAttribute('class', 'global-section-spiderweb');
+      globalSectionSpiderweb.setAttribute('aria-hidden', 'true');
+      document.body.insertBefore(globalSectionSpiderweb, document.body.firstChild);
+
+      const makeSvg = (tag, attrs) => {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        return el;
+      };
+
+      const renderWebIntoSvg = (svgEl, cx, cy, restCx, restCy, width, height, startR, showDots, progress) => {
+        if (!webAttached || width === 0 || height === 0) {
+          svgEl.innerHTML = '';
+          return;
+        }
+        const maxRadius = Math.hypot(width, height) * 0.68;
+        svgEl.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svgEl.innerHTML = '';
+
+        const outerAnchors = [];
+        for (let i = 0; i < SPOKE_COUNT; i++) {
+          const angle = (i / SPOKE_COUNT) * Math.PI * 2 - Math.PI / 2;
+          outerAnchors.push({
+            angle,
+            x: restCx + Math.cos(angle) * maxRadius,
+            y: restCy + Math.sin(angle) * maxRadius
+          });
+        }
+
+        const spokeGlobalP = Math.min(1, progress / 0.52);
+        const innerPoints = [];
+        outerAnchors.forEach((anchor, idx) => {
+          const dx = anchor.x - cx;
+          const dy = anchor.y - cy;
+          const dist = Math.max(1, Math.hypot(dx, dy));
+          const ux = dx / dist;
+          const uy = dy / dist;
+
+          const startX = cx + ux * startR;
+          const startY = cy + uy * startR;
+          innerPoints.push({ x: startX, y: startY, ux, uy, dist });
+
+          const spokeDelay = (idx / SPOKE_COUNT) * 0.28;
+          const localSpokeP = Math.max(0, Math.min(1, (spokeGlobalP - spokeDelay) / (1 - spokeDelay)));
+          const line = makeSvg('line', {
+            x1: startX.toFixed(1),
+            y1: startY.toFixed(1),
+            x2: anchor.x.toFixed(1),
+            y2: anchor.y.toFixed(1),
+            class: 'hero-web-line'
+          });
+          if (localSpokeP < 1) {
+            const len = Math.max(1, dist - startR);
+            line.style.strokeDasharray = `${len}`;
+            line.style.strokeDashoffset = `${(len * (1 - localSpokeP)).toFixed(1)}`;
+          }
+          svgEl.appendChild(line);
+
+          if (showDots && localSpokeP > 0.05) {
+            svgEl.appendChild(makeSvg('circle', {
+              cx: startX.toFixed(1),
+              cy: startY.toFixed(1),
+              r: '3.2',
+              class: 'hero-web-dot'
+            }));
+          }
+        });
+
+        RING_FRACTIONS.forEach((frac, rIdx) => {
+          const ringStart = 0.28 + (rIdx / RING_FRACTIONS.length) * 0.52;
+          const ringP = Math.max(0, Math.min(1, (progress - ringStart) / (1 - ringStart)));
+          if (ringP <= 0) return;
+
+          const pts = outerAnchors.map((anchor, idx) => {
+            const inner = innerPoints[idx];
+            const minR = startR + 18;
+            const targetDist = minR + (inner.dist - minR) * frac;
+            return {
+              x: cx + inner.ux * targetDist,
+              y: cy + inner.uy * targetDist
+            };
+          });
+
+          let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+          for (let i = 0; i < pts.length; i++) {
+            const pA = pts[i];
+            const pB = pts[(i + 1) % pts.length];
+            const mx = (pA.x + pB.x) / 2;
+            const my = (pA.y + pB.y) / 2;
+            const qx = mx + (cx - mx) * 0.14;
+            const qy = my + (cy - my) * 0.14;
+            d += ` Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${pB.x.toFixed(1)} ${pB.y.toFixed(1)}`;
+          }
+          d += ' Z';
+
+          const pathEl = makeSvg('path', {
+            d,
+            class: 'hero-web-line'
+          });
+          svgEl.appendChild(pathEl);
+          if (ringP < 1 && typeof pathEl.getTotalLength === 'function') {
+            const len = pathEl.getTotalLength();
+            pathEl.style.strokeDasharray = `${len}`;
+            pathEl.style.strokeDashoffset = `${(len * (1 - ringP)).toFixed(1)}`;
+          }
+        });
+      };
+
+      const renderHeroSpiderWeb = () => {
+        if (!webAttached) {
+          heroSpiderweb.innerHTML = '';
+          globalSectionSpiderweb.innerHTML = '';
+          return;
+        }
+        const cRect = heroCurtain.getBoundingClientRect();
+        const pRect = heroProfileImg.getBoundingClientRect();
+        if (cRect.width > 0 && cRect.height > 0 && pRect.width > 0) {
+          const cx = pRect.left - cRect.left + pRect.width / 2;
+          const cy = pRect.top - cRect.top + pRect.height / 2;
+          renderWebIntoSvg(
+            heroSpiderweb,
+            cx,
+            cy,
+            cx - offsetX,
+            cy - offsetY,
+            cRect.width,
+            cRect.height,
+            pRect.width / 2,
+            true,
+            webFormProgress
+          );
+        }
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        renderWebIntoSvg(
+          globalSectionSpiderweb,
+          vw / 2,
+          vh / 2,
+          vw / 2,
+          vh / 2,
+          vw,
+          vh,
+          0,
+          false,
+          webFormProgress
+        );
+      };
+
+      const heroTextStates = Array.from(
+        heroCurtain.querySelectorAll('.col-lg-6 h1, .col-lg-6 h3, .col-lg-6 p, .col-lg-6 a')
+      ).map((el) => {
+        el.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+        return { el, tx: 0, ty: 0 };
+      });
+
+      const displaceHeroText = () => {
+        if (offsetX === 0 && offsetY === 0) {
+          heroTextStates.forEach((item) => {
+            if (item.tx !== 0 || item.ty !== 0) {
+              item.tx = 0;
+              item.ty = 0;
+              item.el.style.transform = '';
+            }
+          });
+          return;
+        }
+
+        const pRect = heroProfileImg.getBoundingClientRect();
+        const px = pRect.left + pRect.width / 2;
+        const py = pRect.top + pRect.height / 2;
+        const influenceR = pRect.width / 2 + 75;
+
+        heroTextStates.forEach((item) => {
+          const r = item.el.getBoundingClientRect();
+          const restLeft = r.left - item.tx;
+          const restRight = r.right - item.tx;
+          const restTop = r.top - item.ty;
+          const restBottom = r.bottom - item.ty;
+          const restCx = (restLeft + restRight) / 2;
+          const restCy = (restTop + restBottom) / 2;
+
+          const nearX = Math.max(restLeft, Math.min(restRight, px));
+          const nearY = Math.max(restTop, Math.min(restBottom, py));
+          const dist = Math.hypot(nearX - px, nearY - py);
+
+          if (dist < influenceR) {
+            const push = (influenceR - dist) * 0.92;
+            const dirX = restCx - px;
+            const dirY = restCy - py;
+            const dirLen = Math.max(1, Math.hypot(dirX, dirY));
+            item.tx = (dirX / dirLen) * push;
+            item.ty = (dirY / dirLen) * push;
+            item.el.style.transform = `translate(${item.tx.toFixed(1)}px, ${item.ty.toFixed(1)}px)`;
+          } else if (item.tx !== 0 || item.ty !== 0) {
+            item.tx = 0;
+            item.ty = 0;
+            item.el.style.transform = '';
+          }
+        });
+      };
+
+      const cancelReturnHome = () => {
+        if (returnHomeTimer) {
+          clearTimeout(returnHomeTimer);
+          returnHomeTimer = null;
+        }
+        if (returnHomeRaf) {
+          cancelAnimationFrame(returnHomeRaf);
+          returnHomeRaf = null;
+        }
+      };
+
+      const scheduleReturnHome = () => {
+        cancelReturnHome();
+        if (offsetX === 0 && offsetY === 0) return;
+        returnHomeTimer = setTimeout(() => {
+          const startX = offsetX;
+          const startY = offsetY;
+          const startTime = performance.now();
+          const duration = 480;
+
+          const stepReturn = (now) => {
+            const rawT = Math.min(1, (now - startTime) / duration);
+            const easedT = 1 - Math.pow(1 - rawT, 3);
+            offsetX = startX * (1 - easedT);
+            offsetY = startY * (1 - easedT);
+            heroProfileImg.style.transform =
+              rawT >= 1 ? '' : `translate(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px)`;
+            if (rawT >= 1) {
+              offsetX = 0;
+              offsetY = 0;
+              returnHomeRaf = null;
+            } else {
+              returnHomeRaf = requestAnimationFrame(stepReturn);
+            }
+            renderHeroSpiderWeb();
+            displaceHeroText();
+          };
+
+          returnHomeRaf = requestAnimationFrame(stepReturn);
+        }, 3000);
+      };
+
+      let singleTapTimer = null;
+      let isDetaching = false;
+
+      const detachWebFromProfile = () => {
+        if (!webAttached || isDetaching) return;
+        isDetaching = true;
+        cancelReturnHome();
+        if (webFormRaf) {
+          cancelAnimationFrame(webFormRaf);
+          webFormRaf = null;
+        }
+        heroProfileImg.classList.remove('is-web-moving');
+
+        const startP = webFormProgress;
+        const startX = offsetX;
+        const startY = offsetY;
+        const startTime = performance.now();
+        const unformDuration = 1450;
+
+        const stepUnform = (now) => {
+          const rawT = Math.min(1, (now - startTime) / unformDuration);
+          const easedT = Math.pow(rawT, 1.4);
+          webFormProgress = startP * (1 - easedT);
+
+          if (startX !== 0 || startY !== 0) {
+            offsetX = startX * (1 - easedT);
+            offsetY = startY * (1 - easedT);
+            heroProfileImg.style.transform =
+              rawT >= 1 ? '' : `translate(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px)`;
+            displaceHeroText();
+          }
+
+          renderHeroSpiderWeb();
+
+          if (rawT < 1) {
+            webFormRaf = requestAnimationFrame(stepUnform);
+          } else {
+            webFormRaf = null;
+            isDetaching = false;
+            webAttached = false;
+            webFormProgress = 0;
+            offsetX = 0;
+            offsetY = 0;
+            heroProfileImg.style.transform = '';
+            heroProfileImg.classList.remove('is-web-attached', 'is-web-moving');
+            heroSpiderweb.classList.remove('is-visible');
+            heroSpiderweb.innerHTML = '';
+            globalSectionSpiderweb.classList.remove('is-visible');
+            globalSectionSpiderweb.innerHTML = '';
+            displaceHeroText();
+          }
+        };
+
+        webFormRaf = requestAnimationFrame(stepUnform);
+      };
+
+      const attachWebToProfile = () => {
+        if (webAttached || isDetaching) return;
+        webAttached = true;
+        webFormProgress = 0;
+        heroProfileImg.classList.add('is-web-attached');
+        heroSpiderweb.classList.add('is-visible');
+        globalSectionSpiderweb.classList.add('is-visible');
+
+        const startTime = performance.now();
+        const formDuration = 2150;
+        const stepForm = (now) => {
+          const rawT = Math.min(1, (now - startTime) / formDuration);
+          webFormProgress = 1 - Math.pow(1 - rawT, 2.2);
+          renderHeroSpiderWeb();
+          if (rawT < 1) {
+            webFormRaf = requestAnimationFrame(stepForm);
+          } else {
+            webFormProgress = 1;
+            webFormRaf = null;
+          }
+        };
+        webFormRaf = requestAnimationFrame(stepForm);
+      };
+
+      heroProfileImg.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        cancelReturnHome();
+        profileDrag = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          baseOffsetX: offsetX,
+          baseOffsetY: offsetY,
+          moved: false
+        };
+        if (webAttached) {
+          heroProfileImg.setPointerCapture(e.pointerId);
+        }
+      });
+
+      heroProfileImg.addEventListener('pointermove', (e) => {
+        if (!profileDrag || profileDrag.pointerId !== e.pointerId || !webAttached) return;
+        const dx = e.clientX - profileDrag.startX;
+        const dy = e.clientY - profileDrag.startY;
+        if (!profileDrag.moved && Math.hypot(dx, dy) > 4) {
+          profileDrag.moved = true;
+          heroProfileImg.classList.add('is-web-moving');
+        }
+        if (profileDrag.moved) {
+          const cRect = heroCurtain.getBoundingClientRect();
+          const pW = heroProfileImg.offsetWidth;
+          const pH = heroProfileImg.offsetHeight;
+          const restLeft = heroProfileImg.getBoundingClientRect().left - offsetX;
+          const restTop = heroProfileImg.getBoundingClientRect().top - offsetY;
+
+          const minX = cRect.left + 12 - restLeft;
+          const maxX = cRect.right - pW - 12 - restLeft;
+          const minY = cRect.top + 80 - restTop;
+          const maxY = cRect.bottom - pH - 12 - restTop;
+
+          offsetX = Math.max(minX, Math.min(maxX, profileDrag.baseOffsetX + dx));
+          offsetY = Math.max(minY, Math.min(maxY, profileDrag.baseOffsetY + dy));
+
+          heroProfileImg.style.transform = `translate(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px)`;
+          renderHeroSpiderWeb();
+          displaceHeroText();
+        }
+      });
+
+      const endProfileDrag = (e) => {
+        if (!profileDrag || profileDrag.pointerId !== e.pointerId) return;
+        const wasMoved = profileDrag.moved;
+        profileDrag = null;
+        heroProfileImg.classList.remove('is-web-moving');
+
+        if (wasMoved && webAttached) {
+          scheduleReturnHome();
+        } else if (!wasMoved && e.type === 'pointerup') {
+          if (singleTapTimer) {
+            clearTimeout(singleTapTimer);
+            singleTapTimer = null;
+            if (webAttached) {
+              detachWebFromProfile();
+            }
+          } else {
+            singleTapTimer = setTimeout(() => {
+              singleTapTimer = null;
+              if (!webAttached) {
+                attachWebToProfile();
+              }
+            }, 260);
+          }
+        }
+      };
+
+      heroProfileImg.addEventListener('pointerup', endProfileDrag);
+      heroProfileImg.addEventListener('pointercancel', endProfileDrag);
+      window.addEventListener('resize', renderHeroSpiderWeb, { passive: true });
+    }
+
+    updateHeroCurtain();
+  }
+
+  // Contact Cards: Scroll-Driven Faded Bottom-to-Top Rise (Vivo X300 Style, Preserving Card Colors)
+  const contactRow = document.querySelector('#contact .row');
+  const contactCards = document.querySelectorAll('#contact .card-custom');
+  if (contactRow && contactCards.length > 0) {
+    let contactRafPending = false;
+
+    const updateContactReveal = () => {
+      contactRafPending = false;
+      const rect = contactRow.getBoundingClientRect();
+      const startY = window.innerHeight * 0.64;
+      const endY = window.innerHeight * 0.24;
+      let rawP = (startY - rect.top) / Math.max(1, startY - endY);
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        rawP = 1;
+      }
+
+      const p = Math.max(0, Math.min(1, rawP));
+      const eased = 1 - Math.pow(1 - p, 2.2);
+      const translateY = (1 - eased) * 140;
+      const scale = 0.92 + eased * 0.08;
+
+      contactCards.forEach((card) => {
+        card.style.opacity = eased.toFixed(3);
+        card.style.transform = `translateY(${translateY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+      });
+    };
+
+    const onContactScroll = () => {
+      if (!contactRafPending) {
+        contactRafPending = true;
+        requestAnimationFrame(updateContactReveal);
+      }
+    };
+
+    window.addEventListener('scroll', onContactScroll, { passive: true });
+    window.addEventListener('resize', onContactScroll, { passive: true });
+    updateContactReveal();
   }
 });

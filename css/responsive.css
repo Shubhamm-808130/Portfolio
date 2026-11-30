@@ -1,0 +1,548 @@
+/* ==========================================================
+   SHUBHAM KUMAR PORTFOLIO — RESPONSIVE OVERRIDES
+   Breakpoints:
+     ≤576px  → Mobile portrait
+     577–768px → Mobile landscape / small tablet
+     769–992px → Tablet / iPad portrait
+     993–1024px → iPad landscape
+     ≥1025px → Desktop (default)
+   ========================================================== */
+
+/* ============================================================
+   GLOBAL HELPERS — applied at every small size
+   ============================================================ */
+@media (max-width: 1024px) {
+  /* Hero theater runway shrinks on non-desktop */
+  .hero-theater-runway {
+    height: auto; /* let content decide */
+    min-height: 200vh;
+  }
+
+  /* Section padding tighten */
+  .section {
+    padding: 60px 0;
+  }
+}
+
+/* ============================================================
+   TABLET / iPAD PORTRAIT  (769px – 992px)
+   ============================================================ */
+@media (min-width: 769px) and (max-width: 992px) {
+  /* Hero */
+  .hero {
+    padding-top: 80px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 42px; }
+  .hero h3 { font-size: 26px; }
+  .hero p  { font-size: 15.5px; max-width: 100%; }
+
+  .profile-img {
+    width: 240px;
+    height: 240px;
+    margin-top: 36px;
+  }
+
+  /* Behind-rope section: compact layout */
+  .hero-behind-section {
+    padding: 72px 20px 18px;
+    overflow-y: auto;
+  }
+  .behind-middle-stage {
+    flex-direction: column;
+    padding: 12px 0;
+    gap: 16px;
+  }
+  .rope-items-left {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .rope-string-v,
+  .rope-string-h { display: none; }
+  .rope-box {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  .web-game-stage-wrap {
+    width: min(440px, 100%);
+  }
+
+  /* Projects: allow vertical scroll inside card on tablet */
+  .project-tree-item {
+    overflow-y: auto;
+    padding: 24px 28px;
+  }
+
+  /* Certificates coverflow side cards */
+  .cert-coverflow-card.is-left {
+    transform: translate(-108%, -50%) scale(0.82) rotateY(15deg);
+  }
+  .cert-coverflow-card.is-right {
+    transform: translate(8%, -50%) scale(0.82) rotateY(-15deg);
+  }
+
+  /* Contact: 1-col stacked */
+  #contact .row > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
+
+  /* About 2-col stays but tightened */
+  #about .container { padding: 0 24px; }
+}
+
+/* ============================================================
+   iPAD LANDSCAPE  (993px – 1024px)
+   ============================================================ */
+@media (min-width: 993px) and (max-width: 1024px) {
+  .hero h1 { font-size: 46px; }
+  .profile-img {
+    width: 260px;
+    height: 260px;
+  }
+
+  .project-tree-item { overflow-y: auto; }
+}
+
+/* ============================================================
+   MOBILE LANDSCAPE + SMALL TABLET  (577px – 768px)
+   ============================================================ */
+@media (min-width: 577px) and (max-width: 768px) {
+  .hero {
+    padding-top: 75px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 38px; }
+  .hero h3 { font-size: 23px; }
+  .hero p  { font-size: 15px; max-width: 100%; }
+
+  .profile-img {
+    width: 200px;
+    height: 200px;
+    margin-top: 30px;
+  }
+
+  /* Hero behind section */
+  .hero-behind-section {
+    padding: 72px 14px 14px;
+    overflow-y: auto;
+  }
+  .behind-middle-stage {
+    flex-direction: column;
+    gap: 14px;
+    padding: 10px 0;
+  }
+  .behind-center-content {
+    padding: 14px 16px 0;
+  }
+  .rope-items-top,
+  .rope-items-bottom,
+  .rope-items-left {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+  }
+  .rope-string-v,
+  .rope-string-h { display: none; }
+  .rope-box {
+    font-size: 11.5px;
+    padding: 5px 10px;
+  }
+  .web-game-stage-wrap {
+    width: min(400px, 100%);
+  }
+  .web-game-hub {
+    padding: 16px 16px;
+  }
+
+  /* Projects */
+  .projects-tree-container {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+  .projects-sticky-stage {
+    overflow: hidden;
+  }
+  .project-tree-item {
+    padding: 20px 18px;
+    overflow-y: auto;
+  }
+  .project-tree-title { font-size: 19px; }
+  .btn-project-action {
+    padding: 7px 16px;
+    font-size: 13px;
+  }
+  .project-tree-header {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  /* Experience */
+  .experience-book-runway {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+
+  /* Certificates */
+  .cert-scroll-runway { max-width: 100%; }
+  .cert-coverflow-stage { height: 320px; }
+  .cert-coverflow-card {
+    width: 320px;
+    height: 290px;
+  }
+  .cert-coverflow-card.is-left {
+    transform: translate(-95%, -50%) scale(0.8) rotateY(14deg);
+  }
+  .cert-coverflow-card.is-right {
+    transform: translate(-5%, -50%) scale(0.8) rotateY(-14deg);
+  }
+
+  /* Education */
+  .edu-showcase-wrapper { padding: 0 16px; }
+  .edu-card-stage { min-height: 275px; }
+  .edu-slide { padding: 24px 20px; }
+  .edu-slide h3 { font-size: 25px; }
+  .edu-tab-btn { font-size: 13px; padding: 7px 14px; }
+
+  /* Contact: stack */
+  #contact .row > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
+  #contact .card-custom { margin-bottom: 20px; }
+
+  /* Section heading */
+  .section h2 { font-size: 30px; }
+}
+
+/* ============================================================
+   MOBILE PORTRAIT  (≤576px)
+   ============================================================ */
+@media (max-width: 576px) {
+  /* ---- Navbar ---- */
+  .navbar { padding: 14px 0; }
+  .navbar-brand { font-size: 20px; }
+
+  /* ---- Hero curtain section ---- */
+  .hero {
+    padding-top: 70px;
+    text-align: center;
+    min-height: auto;
+    padding-bottom: 40px;
+  }
+  .hero h4  { font-size: 15px; }
+  /* h1, h3, p already overridden above in existing CSS */
+
+  .profile-img {
+    width: 160px !important;
+    height: 160px !important;
+    margin-top: 28px;
+  }
+
+  .btn-custom,
+  .btn-outline-light {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ---- Behind-rope / Skill-game section ---- */
+  .hero-behind-section {
+    padding: 64px 10px 12px;
+    overflow-y: auto;
+    gap: 0;
+  }
+  .behind-rope-top,
+  .behind-rope-bottom {
+    padding: 0 10px;
+  }
+  .behind-middle-stage {
+    flex-direction: column;
+    padding: 8px 0;
+    gap: 10px;
+  }
+  .behind-center-content {
+    padding: 10px 10px 0;
+    align-items: center;
+  }
+  .behind-intro-row {
+    margin-left: 0;
+    justify-content: center;
+    gap: 10px;
+  }
+  .rope-items-top,
+  .rope-items-bottom,
+  .rope-items-left {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+  }
+  .rope-string-v,
+  .rope-string-h { display: none; }
+  .rope-box {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+  .web-game-stage-wrap {
+    width: 100%;
+    padding: 0 4px;
+  }
+  .web-game-hub {
+    padding: 14px 14px;
+  }
+  .web-game-status { font-size: 16px; }
+  .web-game-start-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    width: 100%;
+    justify-content: center;
+  }
+  .behind-skill-note { font-size: 13px; }
+  .behind-game-note-wrap { gap: 8px; }
+
+  /* ---- Stats section ---- */
+  #statsSection { padding: 40px 0; }
+  #statsSection .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 22px;
+  }
+  #statsSection .row > [class*="col-"]:last-child {
+    margin-bottom: 0;
+  }
+  #statsSection .stat-counter { font-size: 32px; }
+  #statsSection p  { font-size: 13.5px; }
+
+  /* ---- About section ---- */
+  #about { padding: 50px 0; }
+  #about .row > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
+
+  /* ---- Projects ---- */
+  #projects { padding: 40px 0; }
+  .projects-tree-container {
+    max-width: 100%;
+    padding: 0 12px;
+    height: 300vh;
+  }
+  .projects-sticky-stage {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .project-tree-item {
+    padding: 18px 16px;
+    overflow-y: auto;
+  }
+  .project-tree-title { font-size: 18px; }
+  .project-tree-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .project-tree-actions { margin-left: 0; }
+  .btn-project-action {
+    padding: 6px 14px;
+    font-size: 12.5px;
+  }
+  .tech-badge {
+    font-size: 11.5px;
+    padding: 3px 10px;
+  }
+  .branch-heading { font-size: 14.5px; }
+  .branch-content { font-size: 13.5px; }
+  .branch-list li { margin-bottom: 4px; }
+  .project-tree-branches {
+    margin-left: 6px;
+    padding-left: 18px;
+  }
+  .project-branch-node::before {
+    left: -26px;
+    width: 10px;
+    height: 10px;
+  }
+
+  /* ---- Experience ---- */
+  #experience { padding: 40px 0; }
+  .experience-book-runway {
+    max-width: 100%;
+    padding: 0 12px;
+    height: 190vh;
+  }
+  .exp-book-page {
+    padding: 18px 16px !important;
+    font-size: 13px;
+  }
+
+  /* ---- Certificates ---- */
+  #certificates { padding: 40px 0; }
+  .cert-scroll-runway {
+    max-width: 100%;
+    padding: 0 12px;
+  }
+  .cert-coverflow-stage {
+    height: 310px;
+    max-width: 100%;
+  }
+  .cert-coverflow-card {
+    width: 290px;
+    height: 275px;
+  }
+  .cert-coverflow-card.is-left {
+    transform: translate(-90%, -50%) scale(0.8) rotateY(12deg);
+  }
+  .cert-coverflow-card.is-right {
+    transform: translate(-10%, -50%) scale(0.8) rotateY(-12deg);
+  }
+  .cert-dial-labels-viewport {
+    width: calc(100vw - 24px);
+  }
+  .cert-dial-labels { gap: 20px; }
+  .cert-dial-btn { font-size: 13px; }
+  .cert-dial-ruler { width: calc(100vw - 48px); }
+
+  /* ---- Education ---- */
+  #education { padding: 40px 0; }
+  .edu-showcase-wrapper { padding: 0 12px; }
+  .edu-card-stage { min-height: 265px; border-radius: 18px !important; }
+  .edu-slide { padding: 22px 16px; }
+  .edu-slide h3 { font-size: 24px; }
+  .edu-institute { font-size: 14px; }
+  .edu-sub { font-size: 13.5px; }
+  .edu-tabs-bar { gap: 2px; padding: 5px; }
+  .edu-tab-btn {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+
+  /* ---- Contact ---- */
+  #contact { padding: 40px 0; }
+  #contact .row > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
+  #contact .card-custom {
+    margin-bottom: 20px;
+    padding: 20px 18px !important;
+  }
+  .contact-info h6 { font-size: 14px; }
+  .contact-info p  { font-size: 13.5px; }
+  .form-control { font-size: 14px; }
+
+  /* ---- Section headings ---- */
+  .section h2 { font-size: 26px; margin-bottom: 28px; }
+
+  /* ---- Skills section ---- */
+  #skills { padding: 70px 0; min-height: auto; }
+  .skills-wrapper { gap: 16px; padding: 10px 0; }
+  .skill {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+
+  /* ---- Footer ---- */
+  footer { padding: 22px 16px; font-size: 13px; }
+
+  /* ---- Floating buttons ---- */
+  .floating-right-actions { right: 12px; bottom: 12px; }
+
+  /* ---- Curtain swipe cue ---- */
+  .curtain-reveal-cue {
+    font-size: 12px;
+    padding: 7px 14px;
+  }
+}
+
+/* ============================================================
+   VERY SMALL PHONES  (≤380px) — Galaxy S8, SE etc.
+   ============================================================ */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 28px; }
+  .hero h3 { font-size: 19px; }
+  .profile-img {
+    width: 140px !important;
+    height: 140px !important;
+  }
+  .rope-box { font-size: 10px; padding: 4px 8px; }
+  .web-game-status { font-size: 14px; }
+  .project-tree-title { font-size: 16px; }
+  .edu-slide h3 { font-size: 20px; }
+  .edu-tab-btn { font-size: 11px; padding: 6px 8px; }
+  .cert-coverflow-card { width: 260px; height: 255px; }
+  .section h2 { font-size: 23px; }
+}
+
+/* ============================================================
+   LANDSCAPE ORIENTATION ON MOBILE  (height ≤500px)
+   Handle very short viewports (phone rotated)
+   ============================================================ */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-top: 64px;
+    padding-bottom: 24px;
+    text-align: left;
+    overflow-y: auto;
+  }
+  .hero .row {
+    align-items: center;
+  }
+  .hero .row > .col-lg-6:first-child {
+    flex: 0 0 64%;
+    max-width: 64%;
+  }
+  .hero .row > .col-lg-6:last-child {
+    flex: 0 0 36%;
+    max-width: 36%;
+  }
+  .hero-theater-runway {
+    height: 165vh;
+  }
+  .hero-behind-section {
+    overflow-y: auto;
+    padding-top: 60px;
+  }
+  .profile-img {
+    width: 120px !important;
+    height: 120px !important;
+    margin-top: 0;
+  }
+  .hero h1 { font-size: 26px; margin-bottom: 6px; }
+  .hero h3 { font-size: 17px; min-height: 26px; }
+  .hero p  { font-size: 13px; margin-top: 10px; margin-bottom: 14px; }
+  .btn-custom,
+  .btn-outline-light {
+    width: auto;
+    padding: 8px 18px;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .cert-coverflow-stage { height: 270px; }
+  .edu-card-stage { min-height: 220px; }
+}
+
+/* ============================================================
+   TOUCH DEVICE HELPERS
+   ============================================================ */
+@media (hover: none) and (pointer: coarse) {
+  /* Skill badges: tap-friendly */
+  .skill { padding: 10px 20px; }
+  .rope-box { padding: 8px 14px; }
+
+  /* Remove hover-only transforms that cause jumps on touch */
+  .btn-project-action:hover { transform: none; }
+  .web-game-action-note:hover { transform: none; }
+  .web-game-start-btn:hover { transform: none; }
+
+  /* Profile drag — ensure touch-action is handled */
+  .profile-img.is-web-attached { touch-action: none; }
+}
