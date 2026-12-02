@@ -57,6 +57,57 @@ if (contactForm) {
 
 // Stop video playback when any demo modal is closed
 document.addEventListener('DOMContentLoaded', () => {
+  // Initialize Lenis smooth scroll with safe fallback when offline
+  let lenis = null;
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.2
+    });
+
+    const lenisRaf = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(lenisRaf);
+    };
+    requestAnimationFrame(lenisRaf);
+  }
+
+  /** Smoothly scroll to a numeric Y offset or DOM element via Lenis (or native fallback). */
+  const smoothScrollTo = (target, offset = 0) => {
+    if (lenis) {
+      lenis.scrollTo(target, { offset });
+    } else if (typeof target === 'number') {
+      window.scrollTo({ top: target, behavior: 'smooth' });
+    } else if (target instanceof Element) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  // Route in-page anchor links through Lenis and close mobile navbar collapse if open
+  const navCollapseEl = document.getElementById('menu');
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') {
+        if (href === '#') {
+          e.preventDefault();
+          smoothScrollTo(0);
+        }
+        return;
+      }
+      const targetEl = document.querySelector(href);
+      if (!targetEl) return;
+      e.preventDefault();
+      smoothScrollTo(targetEl);
+      if (navCollapseEl && navCollapseEl.classList.contains('show') && typeof bootstrap !== 'undefined') {
+        const bsCollapse = bootstrap.Collapse.getInstance(navCollapseEl);
+        if (bsCollapse) bsCollapse.hide();
+      }
+    });
+  });
+
   const modalVideoPairs = [
     { modalId: 'videoModal', videoId: 'demoVideo' },
     { modalId: 'auraTypeVideoModal', videoId: 'auraTypeVideo' },
@@ -67,7 +118,11 @@ document.addEventListener('DOMContentLoaded', () => {
   modalVideoPairs.forEach(({ modalId, videoId }) => {
     const modalEl = document.getElementById(modalId);
     if (modalEl) {
+      modalEl.addEventListener('show.bs.modal', () => {
+        if (lenis) lenis.stop();
+      });
       modalEl.addEventListener('hidden.bs.modal', () => {
+        if (lenis) lenis.start();
         const video = document.getElementById(videoId);
         if (video) {
           video.pause();
@@ -810,7 +865,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     scrollToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      smoothScrollTo(0);
     });
 
     toggleScrollTopBtn();
@@ -966,7 +1021,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, 3000);
 
-    // Loose Rope Pendulum Physics on Behind Section Boxes
+    // Loose Rope Pendulum Physics on Behind Section Boxes (active only before Start Game)
+    let isWebGameActive = false;
+    let stopAllRopes = () => {};
     const ropeNodes = heroBehind.querySelectorAll('[data-rope-dir]');
     if (ropeNodes.length > 0) {
       const ropeStates = Array.from(ropeNodes).map((node) => ({
@@ -977,7 +1034,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }));
       let ropeRafId = null;
 
+      stopAllRopes = () => {
+        if (ropeRafId) {
+          cancelAnimationFrame(ropeRafId);
+          ropeRafId = null;
+        }
+        ropeStates.forEach((state) => {
+          state.angle = 0;
+          state.velocity = 0;
+          state.node.style.transform = '';
+        });
+      };
+
       const stepRopePhysics = () => {
+        if (isWebGameActive) {
+          stopAllRopes();
+          return;
+        }
         let anyMoving = false;
         ropeStates.forEach((state) => {
           if (Math.abs(state.angle) > 0.02 || Math.abs(state.velocity) > 0.02) {
@@ -996,6 +1069,7 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       const kickRope = (index, strength = 4.2) => {
+        if (isWebGameActive) return;
         const state = ropeStates[index];
         if (!state) return;
         const dir = Math.random() < 0.5 ? -1 : 1;
@@ -1034,19 +1108,19 @@ document.addEventListener('DOMContentLoaded', () => {
           num: 1,
           index: 0,
           title: 'Laddoo E-Commerce Website',
-          skills: ['PHP (OOP)', 'MySQL', 'JS (ES6+)', 'Bootstrap 5', 'HTML5', 'CSS3', 'PHPMailer', 'Chart.js', 'Cropper.js']
+          skills: ['PHP (OOP)', 'MySQL', 'JS (ES6+)', 'Bootstrap 5', 'HTML5', 'CSS3', 'Gemini AI API', 'India Post API', 'UPI QR API', 'SMTP API', 'GPS API', 'PHPMailer', 'Chart.js', 'Cropper.js']
         },
         {
           num: 2,
           index: 1,
           title: 'Varanasi Tour & Travel Website',
-          skills: ['Node.js', 'Express.js', 'EJS', 'SQLite', 'JS (ES6+)', 'Bootstrap 5', 'HTML5', 'CSS3', 'Sharp', 'Multer', 'Chart.js', 'GeoIP-Lite', 'BCrypt', 'Helmet']
+          skills: ['Node.js', 'Express.js', 'EJS', 'SQLite', 'JS (ES6+)', 'Bootstrap 5', 'HTML5', 'CSS3', 'Sharp', 'Multer', 'Chart.js', 'GeoIP-Lite', 'Google Maps', 'GPS API', 'WhatsApp API', 'BCrypt', 'Helmet']
         },
         {
           num: 3,
           index: 2,
           title: 'MediBill Pro',
-          skills: ['Electron.js', 'React.js', 'TypeScript', 'Node.js', 'Express.js', 'SQLite', 'HTML5', 'CSS3']
+          skills: ['Electron.js', 'React.js', 'TypeScript', 'Node.js', 'Express.js', 'SQLite', 'HTML5', 'CSS3', 'JWT API']
         },
         {
           num: 4,
@@ -1258,7 +1332,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const scrollToMatchedProject = () => {
         if (!matchedProject) return;
-        const projectRunway = document.querySelector('.projects-scroll-runway');
+        const projectRunway = document.querySelector('.projects-tree-container');
         const projectStickyWrapper = document.querySelector('.projects-sticky-wrapper');
         const projectCards = document.querySelectorAll('.projects-sticky-stage .project-tree-item');
 
@@ -1267,12 +1341,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const stickyTop = 80;
           const runwayDocTop = projectRunway.getBoundingClientRect().top + window.scrollY;
           const maxScroll = Math.max(1, projectRunway.offsetHeight - projectStickyWrapper.offsetHeight);
-          const targetProgress = matchedProject.index === transitions ? 1 : matchedProject.index / transitions;
-          const targetScrollY = (runwayDocTop - stickyTop) + targetProgress * maxScroll + (matchedProject.index === 0 ? 4 : 0);
-          window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+          const targetProgress = matchedProject.index === transitions
+            ? 1
+            : (matchedProject.index + 0.05) / transitions;
+          const targetScrollY = (runwayDocTop - stickyTop) + targetProgress * maxScroll;
+          smoothScrollTo(targetScrollY);
         } else {
           const projectsSection = document.getElementById('projects');
-          if (projectsSection) projectsSection.scrollIntoView({ behavior: 'smooth' });
+          if (projectsSection) smoothScrollTo(projectsSection);
         }
       };
 
@@ -1369,6 +1445,7 @@ document.addEventListener('DOMContentLoaded', () => {
       resetGameToIntro = () => {
         if (!gameStarted && connectedSkills.length === 0) return;
         gameStarted = false;
+        isWebGameActive = false;
         dragState = null;
         shootingStrands = [];
         connectedSkills = [];
@@ -1381,6 +1458,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (webStartBtn) {
         webStartBtn.addEventListener('click', () => {
           gameStarted = true;
+          isWebGameActive = true;
+          stopAllRopes();
           if (webIntro) webIntro.hidden = true;
           if (webStageWrap) webStageWrap.hidden = false;
           evaluateWebMatch();
@@ -1472,7 +1551,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (curtainCue) {
       curtainCue.addEventListener('click', () => {
         const targetScroll = getCurtainMaxScroll() * 0.72;
-        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+        smoothScrollTo(targetScroll);
       });
     }
 
@@ -1485,7 +1564,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const dy = heroTouchStartY - e.changedTouches[0].clientY;
       if (dy > 45 && window.scrollY < 40) {
         const targetScroll = getCurtainMaxScroll() * 0.72;
-        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+        smoothScrollTo(targetScroll);
       }
     }, { passive: true });
 
