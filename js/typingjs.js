@@ -469,11 +469,18 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    // Allow inner card scroll when card overflows, and hand off to Lenis at top/bottom edges
+    let lastPageScrollAt = 0;
+
+    // Only allow inner card scroll when settled at sticky position, cursor is over details, and user paused screen scroll
     projectCards.forEach((card) => {
       card.addEventListener('wheel', (e) => {
-        const canScroll = card.scrollHeight > card.clientHeight + 2;
-        if (!canScroll) {
+        const isSettledAndScrollable =
+          card.style.overflowY === 'auto' &&
+          card.scrollHeight > card.clientHeight + 2 &&
+          Boolean(e.target.closest('.project-tree-branches')) &&
+          performance.now() - lastPageScrollAt > 250;
+
+        if (!isSettledAndScrollable) {
           card.removeAttribute('data-lenis-prevent');
           return;
         }
@@ -494,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const maxScroll = Math.max(1, projectRunway.offsetHeight - projectStickyWrapper.offsetHeight);
       const scrolled = Math.min(maxScroll, Math.max(0, stickyTop - runwayRect.top));
       const progress = scrolled / maxScroll; // 0.0 to 1.0 across all projects
+      const isStageStuck = runwayRect.top <= stickyTop + 4 && runwayRect.top >= stickyTop - maxScroll - 4;
 
       if (transitions <= 0) return;
 
@@ -508,6 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       projectCards.forEach((card, index) => {
         card.style.zIndex = index + 1;
+        let cardOpacity = 0;
 
         if (index < activeSegment) {
           // Already passed cards stay hidden behind
@@ -516,16 +525,17 @@ document.addEventListener('DOMContentLoaded', () => {
           card.style.pointerEvents = 'none';
         } else if (index === activeSegment) {
           // Current active card (fades & scales back as next card rises inside the frame)
-          const opacity = 1 - t;
+          cardOpacity = 1 - t;
           const scale = 1 - t * 0.08;
           const translateY = -t * 24;
-          card.style.opacity = opacity.toFixed(3);
+          card.style.opacity = cardOpacity.toFixed(3);
           card.style.transform = `scale(${scale.toFixed(3)}) translateY(${translateY.toFixed(1)}px)`;
           card.style.pointerEvents = t > 0.5 ? 'none' : 'auto';
         } else if (index === activeSegment + 1) {
           // Next incoming card rises up inside the exact same card box
+          cardOpacity = t;
           const translateY = (1 - t) * 100;
-          card.style.opacity = t.toFixed(3);
+          card.style.opacity = cardOpacity.toFixed(3);
           card.style.transform = `translateY(${translateY.toFixed(1)}%)`;
           card.style.pointerEvents = t > 0.5 ? 'auto' : 'none';
         } else {
@@ -534,10 +544,17 @@ document.addEventListener('DOMContentLoaded', () => {
           card.style.transform = 'translateY(100%)';
           card.style.pointerEvents = 'none';
         }
+
+        const allowInnerScroll = isStageStuck && cardOpacity >= 0.98;
+        card.style.overflowY = allowInnerScroll ? 'auto' : 'hidden';
+        if (cardOpacity <= 0.02 && card.scrollTop !== 0) {
+          card.scrollTop = 0;
+        }
       });
     };
 
     const onScrollOrResize = () => {
+      lastPageScrollAt = performance.now();
       if (!scrollRafPending) {
         scrollRafPending = true;
         requestAnimationFrame(updateProjectStage);
