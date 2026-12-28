@@ -1383,15 +1383,10 @@ PROJECT TREE TIMELINE LAYOUT (SINGLE STICKY STAGE)
   height: 100%;
   padding: 28px 34px;
   background: linear-gradient(135deg, rgba(17, 25, 43, 0.96) 0%, rgba(11, 15, 25, 0.98) 100%) !important;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   will-change: transform, opacity;
   transform-origin: center center;
-}
-
-@media (max-width: 768px) {
-  .project-tree-item {
-    overflow-y: auto; /* Allow scroll only on narrow mobile screens if needed */
-  }
 }
 
 .project-tree-item::-webkit-scrollbar {

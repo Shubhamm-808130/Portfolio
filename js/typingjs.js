@@ -458,16 +458,34 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       if (maxCardHeight > 0) {
         if (window.innerWidth <= 576) {
-          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 140)}px`;
+          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 150)}px`;
         } else if (window.innerWidth <= 768) {
-          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 155)}px`;
+          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 165)}px`;
         } else if (window.innerWidth <= 1024) {
-          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 160)}px`;
+          projectStage.style.height = `${Math.min(maxCardHeight, window.innerHeight - 180)}px`;
         } else {
-          projectStage.style.height = `${maxCardHeight}px`;
+          projectStage.style.height = `${Math.max(420, Math.min(maxCardHeight, window.innerHeight - 210))}px`;
         }
       }
     };
+
+    // Allow inner card scroll when card overflows, and hand off to Lenis at top/bottom edges
+    projectCards.forEach((card) => {
+      card.addEventListener('wheel', (e) => {
+        const canScroll = card.scrollHeight > card.clientHeight + 2;
+        if (!canScroll) {
+          card.removeAttribute('data-lenis-prevent');
+          return;
+        }
+        const atTop = card.scrollTop <= 1;
+        const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 1;
+        if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) {
+          card.setAttribute('data-lenis-prevent', '');
+        } else {
+          card.removeAttribute('data-lenis-prevent');
+        }
+      }, { capture: true, passive: true });
+    });
 
     const updateProjectStage = () => {
       scrollRafPending = false;
