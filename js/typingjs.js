@@ -691,6 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (certCards.length > 0 && certDialBtns.length > 0) {
     const totalCerts = certCards.length;
     let activeCertIndex = -1;
+    let isCertManual = false;
 
     // Generate ruler tick marks
     if (certDialTicks) {
@@ -746,8 +747,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const updateCertOnScroll = () => {
         certRafPending = false;
-        const stickyTop = 85;
         const runwayRect = certRunway.getBoundingClientRect();
+
+        // Re-enable scroll-driven mode only once the section is completely below viewport (no layout jump)
+        if (isCertManual) {
+          if (runwayRect.top > window.innerHeight) {
+            isCertManual = false;
+            certRunway.style.height = '';
+          } else {
+            return;
+          }
+        }
+
+        const stickyTop = 85;
         const maxScroll = Math.max(1, certRunway.offsetHeight - certSticky.offsetHeight);
         const scrolled = Math.min(maxScroll, Math.max(0, stickyTop - runwayRect.top));
         const progress = scrolled / maxScroll; // 0 to 1
@@ -770,11 +782,28 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { passive: true });
     }
 
+    /** Switch certificate manually and release sticky runway so subsequent scroll moves down the page. */
+    const selectCertManually = (targetIndex) => {
+      updateCoverflow(targetIndex);
+      if (isCertManual || !certRunway || !certSticky) return;
+
+      const prevStickyTop = certSticky.getBoundingClientRect().top;
+      isCertManual = true;
+      certRunway.style.height = 'auto';
+      const newStickyTop = certSticky.getBoundingClientRect().top;
+      const delta = newStickyTop - prevStickyTop;
+      if (Math.abs(delta) > 1) {
+        const nextY = Math.max(0, window.scrollY + delta);
+        window.scrollTo(0, nextY);
+        if (lenis) lenis.scrollTo(nextY, { immediate: true });
+      }
+    };
+
     // Also keep click & swipe working seamlessly
     certDialBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = parseInt(btn.getAttribute('data-cert-target'), 10);
-        if (!isNaN(target)) updateCoverflow(target);
+        if (!isNaN(target)) selectCertManually(target);
       });
     });
 
@@ -782,7 +811,7 @@ document.addEventListener('DOMContentLoaded', () => {
       card.addEventListener('click', (e) => {
         if (idx !== activeCertIndex) {
           e.preventDefault();
-          updateCoverflow(idx);
+          selectCertManually(idx);
         }
       });
     });
@@ -795,7 +824,7 @@ document.addEventListener('DOMContentLoaded', () => {
       certStage.addEventListener('touchend', (e) => {
         const dx = e.changedTouches[0].clientX - touchStartX;
         if (Math.abs(dx) > 40) {
-          updateCoverflow(dx < 0 ? activeCertIndex + 1 : activeCertIndex - 1);
+          selectCertManually(dx < 0 ? activeCertIndex + 1 : activeCertIndex - 1);
         }
       }, { passive: true });
     }
@@ -1113,18 +1142,24 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           num: 2,
           index: 1,
-          title: 'Varanasi Tour & Travel Website',
-          skills: ['Node.js', 'Express.js', 'EJS', 'SQLite', 'JS (ES6+)', 'Bootstrap 5', 'HTML5', 'CSS3', 'Sharp', 'Multer', 'Chart.js', 'GeoIP-Lite', 'Google Maps', 'GPS API', 'WhatsApp API', 'BCrypt', 'Helmet']
+          title: 'Focus Aura Digital Studio',
+          skills: ['JS (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Supabase', 'Vercel API', 'Chart.js', 'Lenis.js', 'UPI QR API', 'Google Maps', 'LocalStorage']
         },
         {
           num: 3,
           index: 2,
-          title: 'MediBill Pro',
-          skills: ['Electron.js', 'React.js', 'TypeScript', 'Node.js', 'Express.js', 'SQLite', 'HTML5', 'CSS3', 'JWT API']
+          title: 'Varanasi Tour & Travel Website',
+          skills: ['Node.js', 'Express.js', 'EJS', 'SQLite', 'JS (ES6+)', 'Bootstrap 5', 'HTML5', 'CSS3', 'Sharp', 'Multer', 'Chart.js', 'GeoIP-Lite', 'Google Maps', 'GPS API', 'WhatsApp API', 'BCrypt', 'Helmet']
         },
         {
           num: 4,
           index: 3,
+          title: 'MediBill Pro',
+          skills: ['Electron.js', 'React.js', 'TypeScript', 'Node.js', 'Express.js', 'SQLite', 'HTML5', 'CSS3', 'JWT API']
+        },
+        {
+          num: 5,
+          index: 4,
           title: 'AuraType Typing Master',
           skills: ['Electron.js', 'Node.js', 'JS (ES6+)', 'HTML5', 'CSS3', 'Electron-Builder', 'LocalStorage']
         }

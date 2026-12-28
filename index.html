@@ -122,10 +122,11 @@
 
         <!-- TOP: FRONTEND boxes hanging down by ropes -->
         <div class="behind-rope-top">
-          <div class="rope-items-top">
+            <div class="rope-items-top">
             <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">HTML5</div></div>
             <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">CSS3</div></div>
             <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">Bootstrap 5</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">Tailwind CSS</div></div>
             <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">JS (ES6+)</div></div>
             <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">TypeScript</div></div>
             <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">React.js</div></div>
@@ -133,6 +134,7 @@
             <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">Electron.js</div></div>
             <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">Chart.js</div></div>
             <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">Cropper.js</div></div>
+            <div class="rope-node" data-rope-dir="top"><span class="rope-string-v"></span><div class="rope-box">Lenis.js</div></div>
           </div>
         </div>
 
@@ -193,12 +195,14 @@
 
         <!-- BOTTOM: BACKEND & DATABASE boxes standing on ropes -->
         <div class="behind-rope-bottom">
-          <div class="rope-items-bottom">
+            <div class="rope-items-bottom">
             <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">PHP (OOP)</div><span class="rope-string-v"></span></div>
             <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">MySQL</div><span class="rope-string-v"></span></div>
             <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Node.js</div><span class="rope-string-v"></span></div>
             <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Express.js</div><span class="rope-string-v"></span></div>
             <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">SQLite</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Supabase</div><span class="rope-string-v"></span></div>
+            <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Vercel API</div><span class="rope-string-v"></span></div>
             <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">PHPMailer</div><span class="rope-string-v"></span></div>
             <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Sharp</div><span class="rope-string-v"></span></div>
             <div class="rope-node-up" data-rope-dir="bottom"><div class="rope-box">Multer</div><span class="rope-string-v"></span></div>
@@ -288,7 +292,7 @@
       <div class="row text-center">
 
         <div class="col-md-4">
-          <h1 class="stat-counter" data-target="4" data-suffix="+">0+</h1>
+          <h1 class="stat-counter" data-target="5" data-suffix="+">0+</h1>
           <p>Projects Completed</p>
         </div>
 
@@ -450,10 +454,66 @@
           </div>
         </div>
 
-        <!-- 2. Varanasi Tour & Travel Website -->
+        <!-- 2. Focus Aura Digital Studio -->
         <div class="project-tree-item card-custom">
           <div class="project-tree-header">
-            <h3 class="project-tree-title"><span class="project-num">2.</span> Varanasi Tour &amp; Travel Website</h3>
+            <h3 class="project-tree-title"><span class="project-num">2.</span> Focus Aura Digital Studio &mdash; Wedding Photography Platform &amp; CRM</h3>
+            <a href="https://focusaurastudio.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-action">
+              Visit Website <i class="fas fa-external-link-alt ms-1"></i>
+            </a>
+          </div>
+
+          <div class="project-tree-branches">
+            <!-- Branch 1: Tech Stack -->
+            <div class="project-branch-node">
+              <h5 class="branch-heading">Tech Stack :</h5>
+              <div class="branch-content tech-tags-wrap">
+                <span class="tech-badge">JavaScript (ES6+)</span>
+                <span class="tech-badge">HTML5 &amp; CSS3</span>
+                <span class="tech-badge">Tailwind CSS</span>
+                <span class="tech-badge">Supabase (PostgreSQL &amp; RLS)</span>
+                <span class="tech-badge">Supabase Auth &amp; Storage</span>
+                <span class="tech-badge">Vercel Serverless API</span>
+                <span class="tech-badge">Chart.js</span>
+                <span class="tech-badge">Lenis.js</span>
+                <span class="tech-badge">QRCode / UPI QR API</span>
+                <span class="tech-badge">Google Maps</span>
+              </div>
+            </div>
+
+            <!-- Branch 2: Project Details -->
+            <div class="project-branch-node">
+              <h5 class="branch-heading">Project Details :</h5>
+              <div class="branch-content">
+                <p class="mb-2">Full-stack luxury wedding photography &amp; cinema showcase platform with real-time cloud sync, private client gallery delivery, and direct UPI booking workflows.</p>
+                <ul class="branch-list">
+                  <li><strong>Interactive Showcase:</strong> Full-screen hero video/slideshow with audio &amp; playback controls, dual-direction infinite film-strip portfolio, 3D arched package doorways, and scroll-triggered 9:16 wedding reels.</li>
+                  <li><strong>Server-Side Private Galleries:</strong> Unique client QR codes &amp; alphanumeric PIN verification powered by Vercel Serverless API (<code>/api/gallery</code>) and PostgreSQL <code>SECURITY DEFINER</code> RPCs&mdash;keeping Drive links &amp; PINs hidden from browser inspection.</li>
+                  <li><strong>Smart Booking &amp; Checkout:</strong> Package selection with dynamic festive/coupon discount calculation, DPDP Act 2023 consent, and instant dynamic UPI QR payment generation.</li>
+                  <li><strong>Performance &amp; UX:</strong> Independent Light/Dark mode, client-side image compression, <code>localStorage</code>/<code>sessionStorage</code> caching for instant navigation, Google Maps integration, and right-click/drag media protection.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Branch 3: Project Admin Details -->
+            <div class="project-branch-node">
+              <h5 class="branch-heading">Project Admin Details :</h5>
+              <div class="branch-content">
+                <ul class="branch-list">
+                  <li><strong>Secure Admin CRM:</strong> Supabase Auth (Email/Password) login with JWT auto-refresh, 5-attempt brute-force lockout timer, and recovery PIN password reset.</li>
+                  <li><strong>Live Analytics &amp; Ledger:</strong> Real-time Chart.js revenue trend &amp; package popularity graphs, upcoming wedding schedule, and client payment tracking (Paid / Balance Due).</li>
+                  <li><strong>Drag-and-Drop Content Manager:</strong> Intuitive drag-and-drop reordering for Hero slides, Portfolio photos, and Wedding Reels with direct upload/deletion synced to Supabase 1 GB Cloud Storage &amp; PostgreSQL.</li>
+                  <li><strong>Complete Studio Controls:</strong> Dynamic management for Packages &amp; Rates, Festive Offers &amp; Coupon Codes, Client QR Portals, Reviews, Team/Gear, and JSON data backup.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Varanasi Tour & Travel Website -->
+        <div class="project-tree-item card-custom">
+          <div class="project-tree-header">
+            <h3 class="project-tree-title"><span class="project-num">3.</span> Varanasi Tour &amp; Travel Website</h3>
             <div class="d-flex flex-wrap gap-2 project-tree-actions">
               <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#varanasiWebsiteModal">
                 Website Demo <i class="fas fa-play ms-1"></i>
@@ -512,10 +572,10 @@
           </div>
         </div>
 
-        <!-- 3. MediBill Pro -->
+        <!-- 4. MediBill Pro -->
         <div class="project-tree-item card-custom">
           <div class="project-tree-header">
-            <h3 class="project-tree-title"><span class="project-num">3.</span> MediBill Pro</h3>
+            <h3 class="project-tree-title"><span class="project-num">4.</span> MediBill Pro</h3>
             <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal">
               Watch Demo <i class="fas fa-play ms-1"></i>
             </button>
@@ -559,10 +619,10 @@
           </div>
         </div>
 
-        <!-- 4. AuraType -->
+        <!-- 5. AuraType -->
         <div class="project-tree-item card-custom">
           <div class="project-tree-header">
-            <h3 class="project-tree-title"><span class="project-num">4.</span> AuraType Typing Master</h3>
+            <h3 class="project-tree-title"><span class="project-num">5.</span> AuraType Typing Master</h3>
             <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#auraTypeVideoModal">
               Watch Demo <i class="fas fa-play ms-1"></i>
             </button>
@@ -746,6 +806,10 @@
 
         <!-- Main Showcase Card Stage -->
         <div class="edu-card-stage card card-custom">
+          <!-- Motion-Primitives style BorderTrail -->
+          <div class="edu-border-trail-wrap" aria-hidden="true">
+            <div class="edu-border-trail"></div>
+          </div>
 
           <!-- Slide 0: MCA -->
           <div class="edu-slide active" data-edu-index="0">

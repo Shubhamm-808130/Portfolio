@@ -1359,7 +1359,7 @@ PROJECT TREE TIMELINE LAYOUT (SINGLE STICKY STAGE)
 ======================*/
 .projects-tree-container {
   position: relative;
-  height: 360vh; /* Generous scroll runway so transitions are smooth and not too fast */
+  height: 430vh; /* Generous scroll runway for 5 projects */
   max-width: 960px;
   margin: 0 auto;
 }
@@ -2013,6 +2013,55 @@ EDUCATION SHOWCASE & SLIDING PILL-TAB BAR
   border-radius: 24px !important;
   overflow: hidden;
   background: linear-gradient(135deg, rgba(17, 25, 43, 0.96) 0%, rgba(11, 15, 25, 0.98) 100%) !important;
+}
+
+.edu-border-trail-wrap {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid transparent;
+  -webkit-mask-clip: padding-box, border-box;
+  mask-clip: padding-box, border-box;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+  mask-image: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+  z-index: 3;
+}
+
+.edu-border-trail {
+  position: absolute;
+  width: 100px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(125, 211, 252, 0.65) 45%, transparent 72%);
+  box-shadow: 0px 0px 60px 30px rgba(255, 255, 255, 0.5),
+              0 0 100px 60px rgba(0, 0, 0, 0.5),
+              0 0 140px 90px rgba(0, 0, 0, 0.5);
+  offset-path: rect(0 auto auto 0 round 24px);
+  animation: eduBorderTrailMove 5.5s linear infinite;
+  will-change: offset-distance;
+}
+
+@keyframes eduBorderTrailMove {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .edu-border-trail {
+    offset-path: rect(0 auto auto 0 round 18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-border-trail {
+    animation: none;
+  }
 }
 
 .edu-slide {
