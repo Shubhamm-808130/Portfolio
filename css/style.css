@@ -566,15 +566,15 @@ HERO THEATER CURTAIN SECTION
 }
 
 .web-game-reset-btn {
-  background: rgba(148, 163, 184, 0.14);
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  color: #e2e8f0;
-  font-size: 12px;
+  background: rgba(2, 132, 199, 0.15);
+  border: 1px solid var(--primary);
+  color: var(--accent);
+  font-size: 14px;
   font-weight: 600;
-  padding: 4px 11px;
+  padding: 8px 20px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: all 0.3s ease;
 }
 
 .web-game-reset-btn:hover {
@@ -584,7 +584,7 @@ HERO THEATER CURTAIN SECTION
 }
 
 .web-game-status {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--white);
   margin-bottom: 5px;
@@ -646,11 +646,6 @@ HERO THEATER CURTAIN SECTION
   position: relative;
   z-index: 5;
   margin-top: 14px;
-  background: rgba(10, 46, 40, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-color: rgba(52, 211, 153, 0.65);
-  color: #6ee7b7;
 }
 
 .web-game-action-note:hover {
@@ -757,9 +752,6 @@ footer {
   transform: translateX(-50%) translateY(18px);
   z-index: 5;
   gap: 10px;
-  background: rgba(17, 25, 43, 0.88);
-  backdrop-filter: blur(14px);
-  color: var(--text);
   opacity: 0;
   pointer-events: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(2, 132, 199, 0.25);
@@ -940,6 +932,10 @@ COMMON SECTION
 ======================*/
 .section {
   padding: 80px 0;
+}
+
+.stat-counter {
+  font-size: 36px;
 }
 
 .section h2 {
@@ -1175,7 +1171,7 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
 /* Badge Text-to-Icon Swap Styles */
 .skill-icon {
   display: none;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .skill.active-icon .skill-text {
@@ -1384,7 +1380,7 @@ PROJECT TREE TIMELINE LAYOUT (SINGLE STICKY STAGE)
 
 .project-tree-item::-webkit-scrollbar-thumb {
   background: rgba(2, 132, 199, 0.4);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .project-tree-header {
@@ -1724,7 +1720,7 @@ CERTIFICATES 3D COVERFLOW & DIAL RULER (iQOO 15R STYLE)
   width: 2px;
   height: 20px;
   background: #ef4444;
-  border-radius: 2px;
+  border-radius: 8px;
   box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
   z-index: 3;
 }
@@ -1746,7 +1742,7 @@ CERTIFICATES 3D COVERFLOW & DIAL RULER (iQOO 15R STYLE)
   height: 11px;
   background: rgba(255, 255, 255, 0.25);
   flex-shrink: 0;
-  border-radius: 1px;
+  border-radius: 8px;
 }
 
 .cert-tick.major {
