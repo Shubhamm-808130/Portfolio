@@ -10,6 +10,7 @@ ROOT VARIABLES (Premium Dark Mode with Glassmorphism)
 ======================*/
 :root {
   --primary: #0284c7;       /* Glowing sky blue */
+  --accent: #38bdf8;        /* Bright sky accent */
   --secondary: #0369a1;
   --dark: #090d16;          /* Deep slate-black background */
   --bg-color: #090d16;
@@ -17,6 +18,7 @@ ROOT VARIABLES (Premium Dark Mode with Glassmorphism)
   --card2: #0d121f;         /* Footer dark background */
   --white: #ffffff;         /* White heading text in dark mode */
   --text: #cbd5e1;          /* Muted light gray description text */
+  --text-muted: #94a3b8;    /* Secondary muted text */
   --border: rgba(255, 255, 255, 0.08); /* Glowing white glass border highlight */
   --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
   --radius: 16px;           /* Modern radius for glass panels */
@@ -261,11 +263,11 @@ HERO THEATER CURTAIN SECTION
   background: rgba(17, 25, 43, 0.92);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(56, 189, 248, 0.42);
-  color: #f1f5f9;
-  font-size: 15px;
+  color: var(--white);
+  font-size: 14px;
   font-weight: 600;
-  padding: 11px 20px;
-  border-radius: 10px;
+  padding: 10px 18px;
+  border-radius: 8px;
   white-space: nowrap;
   cursor: grab;
   user-select: none;
@@ -361,14 +363,13 @@ HERO THEATER CURTAIN SECTION
 .web-game-start-btn {
   display: inline-flex;
   align-items: center;
-  padding: 12px 24px;
-  border-radius: 10px;
-  border: 1px solid rgba(56, 189, 248, 0.55);
-  background: #0284c7;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
   transition: transform 0.22s ease, background-color 0.22s ease;
 }
@@ -418,9 +419,9 @@ HERO THEATER CURTAIN SECTION
 }
 
 .behind-skill-note {
-  font-size: 15px;
+  font-size: 16px;
   font-style: normal;
-  color: #bae6fd !important;
+  color: var(--text) !important;
   line-height: 1.6;
 }
 
@@ -471,7 +472,7 @@ HERO THEATER CURTAIN SECTION
   z-index: 5;
   width: 100%;
   padding: 20px 22px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: rgba(15, 23, 42, 0.88);
   backdrop-filter: blur(16px);
   border: 1.5px dashed rgba(56, 189, 248, 0.45);
@@ -542,14 +543,14 @@ HERO THEATER CURTAIN SECTION
 }
 
 .web-game-badge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.6px;
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(56, 189, 248, 0.16);
   border: 1px solid rgba(56, 189, 248, 0.4);
-  color: #7dd3fc;
+  color: var(--accent);
 }
 
 .web-game-hub.is-try-again .web-game-badge {
@@ -583,9 +584,9 @@ HERO THEATER CURTAIN SECTION
 }
 
 .web-game-status {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--white);
   margin-bottom: 5px;
 }
 
@@ -598,8 +599,8 @@ HERO THEATER CURTAIN SECTION
 }
 
 .web-game-substatus {
-  font-size: 13px;
-  color: #94a3b8 !important;
+  font-size: 14px;
+  color: var(--text-muted) !important;
 }
 
 .web-game-chips {
@@ -624,15 +625,15 @@ HERO THEATER CURTAIN SECTION
   font-weight: 600;
   background: rgba(56, 189, 248, 0.15);
   border: 1px solid rgba(56, 189, 248, 0.45);
-  color: #e0f2fe;
+  color: var(--white);
 }
 
 .web-chip-remove {
   background: none;
   border: none;
   padding: 0;
-  color: #94a3b8;
-  font-size: 13px;
+  color: var(--text-muted);
+  font-size: 12px;
   line-height: 1;
   cursor: pointer;
 }
@@ -645,17 +646,11 @@ HERO THEATER CURTAIN SECTION
   position: relative;
   z-index: 5;
   margin-top: 14px;
-  padding: 9px 20px;
-  border-radius: 999px;
   background: rgba(10, 46, 40, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(52, 211, 153, 0.65);
+  border-color: rgba(52, 211, 153, 0.65);
   color: #6ee7b7;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .web-game-action-note:hover {
@@ -761,22 +756,13 @@ footer {
   left: 50%;
   transform: translateX(-50%) translateY(18px);
   z-index: 5;
-  display: inline-flex;
-  align-items: center;
   gap: 10px;
-  padding: 9px 20px;
-  border-radius: 999px;
   background: rgba(17, 25, 43, 0.88);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  color: #e0f2fe;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+  color: var(--text);
   opacity: 0;
   pointer-events: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(2, 132, 199, 0.25);
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
 }
 
 .curtain-reveal-cue.is-visible {
@@ -852,7 +838,7 @@ footer {
   color: var(--white);
 }
 
-.hero h3 {
+.hero h2#typewriter {
   font-size: 28px;
   font-weight: 600;
   min-height: 40px;
@@ -890,9 +876,10 @@ BUTTONS
 ======================*/
 .btn-custom {
   background-color: var(--primary);
-  color: #ffffff;
-  border: none;
-  padding: 12px 30px;
+  color: var(--white);
+  border: 1px solid var(--primary);
+  padding: 12px 28px;
+  font-size: 16px;
   font-weight: 600;
   border-radius: var(--radius);
   display: inline-block;
@@ -900,12 +887,14 @@ BUTTONS
 
 .btn-custom:hover {
   background-color: var(--secondary);
-  color: #ffffff;
+  border-color: var(--secondary);
+  color: var(--white);
 }
 
 .btn-outline-light {
-  padding: 12px 30px;
+  padding: 12px 28px;
   border-radius: var(--radius);
+  font-size: 16px;
   font-weight: 600;
   border: 1px solid var(--primary);
   color: var(--primary) !important;
@@ -1155,11 +1144,11 @@ DARK SKILLS SHOWCASE SECTION (WITH FLOATING GLOW LOGOS)
   backdrop-filter: blur(10px) saturate(140%); /* Dark glass frosted effect */
   -webkit-backdrop-filter: blur(10px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 30px;
+  border-radius: 999px;
   padding: 10px 22px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.95);
+  color: var(--white);
   cursor: pointer;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1249,7 +1238,7 @@ CONTACT SECTION
 
 .contact-info p {
   color: var(--text);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .social-links a {
@@ -1424,14 +1413,16 @@ PROJECT TREE TIMELINE LAYOUT (SINGLE STICKY STAGE)
   margin-right: 6px;
 }
 
-.btn-project-action {
+.btn-project-action,
+.web-game-action-note,
+.curtain-reveal-cue {
   display: inline-flex;
   align-items: center;
   background: rgba(2, 132, 199, 0.15);
   border: 1px solid var(--primary);
-  color: #38bdf8;
-  padding: 8px 22px;
-  border-radius: 50px;
+  color: var(--accent);
+  padding: 8px 20px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -1484,7 +1475,7 @@ PROJECT TREE TIMELINE LAYOUT (SINGLE STICKY STAGE)
 
 .branch-content {
   color: var(--text);
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -1511,11 +1502,11 @@ PROJECT TREE TIMELINE LAYOUT (SINGLE STICKY STAGE)
   display: inline-block;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
+  border-radius: 999px;
   padding: 4px 13px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  color: #e2e8f0;
+  color: var(--text);
 }
 
 @media (max-width: 576px) {
@@ -1694,17 +1685,18 @@ CERTIFICATES 3D COVERFLOW & DIAL RULER (iQOO 15R STYLE)
 .cert-dial-btn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.45);
-  font-size: 16px;
+  color: var(--text-muted);
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  padding: 4px 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
   flex-shrink: 0;
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .cert-dial-btn:hover {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--white);
 }
 
 .cert-dial-btn.active {
@@ -1803,7 +1795,7 @@ VIVO X300 ULTRA STYLE FLOATING LEFT SIDEBAR (PORTFOLIO THEME)
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(2, 132, 199, 0.28);
-  border-radius: 23px;
+  border-radius: var(--radius);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(2, 132, 199, 0.12);
   overflow: hidden;
   opacity: 0;
@@ -1830,7 +1822,7 @@ VIVO X300 ULTRA STYLE FLOATING LEFT SIDEBAR (PORTFOLIO THEME)
   width: 100%;
   border-radius: 999px;
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
@@ -1949,7 +1941,7 @@ FLOATING BOTTOM-RIGHT ACTION BUTTONS (WHATSAPP + SCROLL TO TOP)
 }
 
 .fab-whatsapp {
-  font-size: 23px;
+  font-size: 20px;
   color: #16a34a;
 }
 
@@ -2005,7 +1997,7 @@ EDUCATION SHOWCASE & SLIDING PILL-TAB BAR
 .edu-card-stage {
   position: relative;
   min-height: 295px;
-  border-radius: 24px !important;
+  border-radius: var(--radius) !important;
   overflow: hidden;
   background: linear-gradient(135deg, rgba(17, 25, 43, 0.96) 0%, rgba(11, 15, 25, 0.98) 100%) !important;
 }
@@ -2033,7 +2025,7 @@ EDUCATION SHOWCASE & SLIDING PILL-TAB BAR
   box-shadow: 0px 0px 60px 30px rgba(255, 255, 255, 0.5),
               0 0 100px 60px rgba(0, 0, 0, 0.5),
               0 0 140px 90px rgba(0, 0, 0, 0.5);
-  offset-path: rect(0 auto auto 0 round 24px);
+  offset-path: rect(0 auto auto 0 round 16px);
   animation: eduBorderTrailMove 5.5s linear infinite;
   will-change: offset-distance;
 }
@@ -2086,28 +2078,28 @@ EDUCATION SHOWCASE & SLIDING PILL-TAB BAR
   border-radius: 999px;
   background: rgba(2, 132, 199, 0.14);
   border: 1px solid rgba(2, 132, 199, 0.35);
-  color: #38bdf8;
-  font-size: 13px;
+  color: var(--accent);
+  font-size: 14px;
   font-weight: 600;
   margin-bottom: 16px;
 }
 
 .edu-slide h3 {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 800;
-  color: #ffffff !important;
+  color: var(--white) !important;
   margin-bottom: 10px !important;
 }
 
 .edu-institute {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
-  color: #38bdf8 !important;
+  color: var(--accent) !important;
   margin-bottom: 6px;
 }
 
 .edu-sub {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--text) !important;
   margin-bottom: 16px;
 }
@@ -2118,8 +2110,8 @@ EDUCATION SHOWCASE & SLIDING PILL-TAB BAR
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  font-size: 14.5px;
+  color: var(--white);
+  font-size: 14px;
 }
 
 .edu-tabs-bar {
@@ -2156,10 +2148,10 @@ EDUCATION SHOWCASE & SLIDING PILL-TAB BAR
   z-index: 2;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 14.5px;
+  color: var(--text);
+  font-size: 14px;
   font-weight: 500;
-  padding: 8px 22px;
+  padding: 8px 18px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
